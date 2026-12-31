@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kejuaraan Taekwondo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px Inter,system-ui,sans-serif;color:#0f172a;background:#f3f5f8}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}.pg{padding-top:24px;padding-bottom:40px;display:flex;flex-direction:column;gap:22px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px}.h{font-size:17px;font-weight:700;margin:0}.sub{font-size:13px;color:#475569}
+.top{background:#fff;border-bottom:1px solid #e2e8f0}.hrow{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.brand img{height:42px;max-width:200px;object-fit:contain}.lg1{width:40px;height:40px;border-radius:10px;background:var(--br,#c8102e);display:flex;align-items:center;justify-content:center}
+.hr2{display:flex;align-items:center;gap:12px}.ttl h1{margin:6px 0 0;font-size:28px;font-weight:700}.crl{color:var(--ac);font-weight:600}
+.btn{height:42px;padding:0 18px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:600;font-size:14px}.btn:disabled{opacity:.55;cursor:default}
+.pr{background:var(--ac,#1d4ed8);border-color:var(--ac,#1d4ed8);color:#fff}.gr{background:#15803d;border-color:#15803d;color:#fff}
+.fld{width:100%;height:42px;border:1px solid #cbd5e1;border-radius:10px;padding:0 12px;font:inherit;font-size:14px;background:#fff;color:#0f172a}
+.lbl{display:block;font-size:13px;font-weight:600;color:#334155;margin-bottom:6px}.help{font-size:12.5px;color:#475569;margin-top:6px;line-height:1.45}
+.tag,.st{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:#f1f5f9;color:#334155;white-space:nowrap}
+.ok{background:#dcfce7;color:#166534}.wn{background:#fef3c7;color:#92400e}.nt{background:#e2e8f0;color:#334155}.er{background:#fee2e2;color:#991b1b}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.mn{display:flex;flex-direction:column;gap:14px;padding:22px;min-height:230px;text-align:left;width:100%}
+.mn:hover,.tile:hover{border-color:#94a3b8}.ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.stats .card{padding:20px 22px}.big{font-size:38px;font-weight:700;line-height:1.1;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;align-items:start}.bx{padding:20px 22px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bar{height:10px;border-radius:6px;background:#e2e8f0;overflow:hidden}.bar i{display:block;height:100%;background:#1d4ed8;border-radius:6px}
+.br3{display:grid;grid-template-columns:2.6fr 2fr .4fr;gap:12px;align-items:center;font-size:14px}.sc{max-height:380px;overflow:auto}
+.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#475569;background:#f8fafc;text-align:left;padding:10px 16px;white-space:nowrap}
+.tb td{padding:11px 16px;border-top:1px solid #eef2f6;vertical-align:middle}.ov{overflow-x:auto}
+.gt{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}.tile{display:flex;flex-direction:column;gap:14px;padding:18px 20px;min-height:170px;border-top:4px solid var(--ac);text-align:left;width:100%}
+.tile.off{opacity:.72;cursor:default}.tile.off:hover{border-color:#e2e8f0;border-top-color:var(--ac)}.tt1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.tt{font-size:17px;font-weight:700}.mt{margin-top:auto;font-size:14px;font-weight:600}
+.feat{border-top:4px solid var(--ac);padding:26px 28px;display:flex;flex-wrap:wrap;gap:28px}.feat .l{flex:1 1 380px;display:flex;flex-direction:column;gap:16px}.feat .r{flex:1 1 340px;max-width:540px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px}
+.setn{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}.nv{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:500;color:#334155;border-left:3px solid transparent;cursor:pointer;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;width:100%}
+.nv.on{background:#e2e8f0;color:#0f172a;font-weight:700;border-left-color:#334155}.sec{padding:24px 26px;display:flex;flex-direction:column;gap:18px}.hr{border:0;border-top:1px solid #e2e8f0;margin:0;width:100%}
+.slot{border:1.5px dashed #94a3b8;border-radius:10px;background:#f8fafc;display:flex;align-items:center;justify-content:center;color:#475569;font-size:13px;text-align:center;padding:8px;overflow:hidden}.slot img{max-width:100%;max-height:100%;object-fit:contain}
+.cbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.cb{display:flex;align-items:center;gap:10px;font-size:14px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;min-height:44px}
+.cb input{width:18px;height:18px;margin:0}.cb.ds{background:#f1f5f9;color:#64748b}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;font-size:13px}
+.chip .x{border:0;background:transparent;width:26px;height:26px;border-radius:6px;color:#475569;font-size:18px;line-height:1}.chip .x:hover{background:#fee2e2;color:#991b1b}
+.hs{font-size:11px;padding:3px 8px;border-radius:6px;background:#e2e8f0;color:#334155;font-weight:700;border:0}.h1{background:#dbeafe;color:#1e3a8a}.h2{background:#fef3c7;color:#92400e}.jm{color:#475569;font-size:12px}
+.lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#e2e8f0 center/cover}.lgc{width:100%;max-width:420px;padding:28px;display:flex;flex-direction:column}
+.lgc h1{margin:10px 0 2px;font-size:22px;text-align:center}.lgc p{text-align:center;margin:0 0 18px}.lgl{max-width:100%;max-height:120px;object-fit:contain;margin:0 auto}.err{color:#991b1b;font-size:13px;min-height:18px;margin-top:8px}
+.sps{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0}.sps img{height:34px;max-width:110px;object-fit:contain}
+#bar{position:fixed;top:0;left:0;height:3px;background:#1d4ed8;width:0;opacity:0;transition:width .3s,opacity .3s;z-index:20}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;max-width:90vw;display:none;z-index:30}#toast.e{background:#991b1b}
+.md{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}.kl{flex:0 0 340px;overflow:hidden}.kf{padding:14px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #e2e8f0}.ks{max-height:660px;overflow:auto}
+.ki{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid #eef2f6;background:#fff;cursor:pointer;font:inherit;color:inherit}.ki:hover{background:#f8fafc}.ki.on{background:#fef3c7;box-shadow:inset 3px 0 0 #b45309}
+.bv{flex:1 1 560px;min-width:0}.dk{background:#1f2937;color:#fff;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.dk .btn{height:34px;color:#0f172a}.bw{overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-top:12px}
+.bw svg g[role=button]:focus{outline:none}.bw svg g[role=button]:focus rect:first-of-type{stroke:#b45309;stroke-width:2}
+@media print{.top,.kl,#bs,.noprint,.ttl{display:none!important}.md{display:block}.bv{max-width:none}.bw{border:0;padding:0}}
+.ban{padding:16px 18px;border-radius:12px;line-height:1.5;border:1px solid}.ban.ok{background:#dcfce7;color:#14532d;border-color:#86efac}.ban.er{background:#fee2e2;color:#7f1d1d;border-color:#fca5a5}
+#tcam video{width:100%;max-width:340px;border-radius:10px;display:block;margin-bottom:8px}
+</style></head><body>
+<div id="bar"></div><div id="app"></div><div id="toast" role="status" aria-live="polite"></div>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyz7SzCTP44UHLPa4f4CKwB7rRBUpGB7PinXodlJEdFf0XpRxjrCUUuD8Ptd9DoOidiAQ/exec';
+let PUB = {judul:'Kejuaraan Taekwondo',subjudul:'',warna:'#c8102e',logo:{d:''},tema:{d:''},sponsor:[]};
+try { PUB = JSON.parse(localStorage.getItem('pub')) || PUB; } catch (e) {}
+async function gas(fn, args) {
+  const res = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({fn, args})});
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error);
+  return j.data;
+}
+async function muatPublik() {
+  try {
+    PUB = await gas('publicInfo', []);
+    try { localStorage.setItem('pub', JSON.stringify(PUB)); } catch (e) {}
+    document.title = PUB.judul || document.title;
+    if (!S) { const u = v('lu'), p = v('lp'); loginView(); $('#lu').value = u; $('#lp').value = p; }
+  } catch (e) { toast('Tidak bisa terhubung ke server', 1); }
+}
+let BG={list:[],sel:'',hari:'',st:'',q:'',pick:null,data:null};
+let S=null,D=null,CFGS=null,ST={},PS={q:'',kontingen:'',kelasId:'',cek:false,page:1},KL=[],EXP={},RA={q:'',kontingen:'',kelasId:'',page:1},nb=0,tmr=null;
+const $=(s,e)=>(e||document).querySelector(s),esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),v=id=>($('#'+id)||{}).value||'';
+const ICON={users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .6 3.2 2.3 3.5 5.2"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+warn:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',bracket:'<path d="M3 4h5v5H3zM3 15h5v5H3z"/><path d="M8 6.5h4v11H8M12 12h4"/><path d="M16 9.5h5v5h-5z"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',medal:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',scale:'<path d="M12 4v16M7 20h10M4 8h16"/><path d="M4 8 2 14a3 3 0 0 0 5 0zM20 8l-2 6a3 3 0 0 0 5 0z"/>',
+shuffle:'<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/>',card:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16c.5-1.7 1.8-2.5 3.5-2.5s3 .8 3.5 2.5M14.5 10h4M14.5 14h3"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 6l3 3M14 8l3 3"/>',clip:'<path d="M9 4h6v3H9z"/><path d="M7 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1"/><path d="m9 14 2 2 4-4"/>',
+clipb:'<path d="M9 4h6v3H9z"/><path d="M7 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1"/><path d="M8 12h8M8 16h5"/>',hour:'<path d="M6 3h12M6 21h12"/><path d="M7 3v3a5 5 0 0 0 2.5 4.3L12 12l-2.5 1.7A5 5 0 0 0 7 18v3M17 3v3a5 5 0 0 1-2.5 4.3L12 12l2.5 1.7A5 5 0 0 1 17 18v3"/>',
+door:'<path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18M12 12h.01"/>',play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',trophy:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 2.8M16 6h4v1a3 3 0 0 1-4 2.8M12 14v4M8 21h8"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ucheck:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 11l2 2 4-4"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',arch:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'};
+const I=(n,c,s)=>`<svg width="${s||22}" height="${s||22}" viewBox="0 0 24 24" fill="none" stroke="${c||'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`;
+function toast(m,e){const t=$('#toast');t.textContent=m;t.className=e?'e':'';t.style.display='block';clearTimeout(tmr);tmr=setTimeout(()=>t.style.display='none',4200)}
+function bar(){const b=$('#bar');b.style.width=nb?'100%':'0';b.style.opacity=nb?1:0}
+const call=(a,p)=>{nb++;bar();return gas('api',[S.t,a,p||{}]).catch(e=>{toast(String(e.message||e).replace(/^Error: /,''),1);throw e}).finally(()=>{nb--;bar()})};
+const refD=async()=>{D=await call('dasbor')};
+function keluar(){S=null;D=null;CFGS=null;loginView()}
+
+/* ---------- login ---------- */
+function loginView(){const P=PUB,br=P.warna||'#c8102e';
+ $('#app').innerHTML=`<div class="lg" style="${P.tema.d?`background-image:linear-gradient(rgba(15,23,42,.55),rgba(15,23,42,.55)),url('${P.tema.d}')`:''}"><form class="lgc card" style="--ac:${br}" onsubmit="doLogin();return false">${P.logo.d?`<img class="lgl" src="${P.logo.d}" alt="Logo kejuaraan">`:''}<h1>${esc(P.judul)}</h1><p class="sub">${esc(P.subjudul)}</p>
+ <label class="lbl" for="lu">Username</label><input id="lu" class="fld" autocomplete="username"><label class="lbl" for="lp" style="margin-top:12px">Password</label><input id="lp" type="password" class="fld" autocomplete="current-password">
+ <div id="lerr" class="err" role="alert"></div><button id="lb" class="btn pr" style="width:100%;margin-top:10px">Masuk</button>${P.sponsor.length?`<div class="sps">${P.sponsor.map(s=>`<img src="${s.d}" alt="Logo sponsor">`).join('')}</div>`:''}</form></div>`}
+function doLogin(){const b=$('#lb');b.disabled=true;b.textContent='Memproses…';
+ gas('login',[v('lu'),v('lp')]).then(r=>{S=r;D=r.dasbor;go('dasbor')}).catch(e=>{b.disabled=false;b.textContent='Masuk';$('#lerr').textContent=String(e.message||e).replace(/^Error: /,'')})}
+
+/* ---------- kerangka halaman ---------- */
+function frame(crumbs,title,sub,body,ac){
+ const cr=crumbs.map((c,i)=>c[1]?`<a href="#" class="crl" onclick="go('${c[1]}');return false">${i==0?'&larr; ':''}${esc(c[0])}</a>`:`<span>${esc(c[0])}</span>`).join(' &nbsp;/&nbsp; ');
+ $('#app').innerHTML=`<header class="top" style="--br:${PUB.warna||'#c8102e'}"><div class="wrap hrow"><div class="brand">${PUB.logo.d?`<img src="${PUB.logo.d}" alt="Logo">`:`<div class="lg1">${I('medal','#fff')}</div>`}<div><b>${esc(PUB.judul)}</b><div class="sub">${esc(PUB.subjudul)}</div></div></div><div class="hr2"><span class="sub">${esc(S.nama)} &middot; ${esc(S.role)}</span><button class="btn" onclick="keluar()">Keluar</button></div></div></header>
+ <main class="wrap pg" style="--ac:${ac||'#1d4ed8'}"><div class="ttl">${cr?`<div class="sub">${cr}</div>`:''}<h1>${esc(title)}</h1>${sub?`<div class="sub" style="margin-top:2px">${esc(sub)}</div>`:''}</div>${body}</main>`}
+function go(r,a){camStop();window.scrollTo(0,0);({dasbor:viewDasbor,pra:()=>viewHub('pra'),pertandingan:()=>viewHub('pertandingan'),pasca:()=>viewHub('pasca'),peserta:viewPeserta,kelas:viewKelas,bagan:viewBagan,medali:viewMedali,timbang:viewTimbang,pengaturan:()=>viewPengaturan(a||'login')})[r](a)}
+
+/* ---------- dasbor ---------- */
+function viewDasbor(){const m=[['pra','Pra Pertandingan','Persiapan dari daftar peserta sampai siap bertanding.','clipb','#1d4ed8','#dbeafe',['Daftar peserta','Kelas &amp; hari','ID Card','Estimasi medali','+6']],
+ ['pertandingan','Pertandingan','Bagan pertandingan dan pelaksanaan, dari inspeksi sampai atlet bertanding.','bolt','#b45309','#fef3c7',['Bagan pertandingan','Inspeksi desk','Ruang tunggu','Kontrol partai','+4']],
+ ['pasca','Pasca Pertandingan','Semua hasil kejuaraan, dokumen, dan rekap.','medal','#15803d','#dcfce7',['SK kejuaraan','Sertifikat','Rekap juara','Rekap pelatih','+5']],
+ ['pengaturan','Pengaturan','Tampilan halaman login, kolom tabel, dan daftar kelas.','sliders','#334155','#e2e8f0',['Gambar tema','Sponsor','Tabel &amp; kolom']]];
+ frame([],'Dasbor Admin',PUB.judul,`<section class="menu" aria-label="Menu utama">${m.map(x=>`<a href="#" class="card mn" style="border-top:4px solid ${x[4]}" onclick="go('${x[0]}');return false"><div class="ic" style="background:${x[5]}">${I(x[3],x[4],24)}</div><div><div style="font-size:20px;font-weight:700">${x[1]}</div><div class="sub" style="margin-top:4px;line-height:1.5">${x[2]}</div></div><div class="tags">${x[6].map(t=>`<span class="tag">${t}</span>`).join('')}</div><div style="margin-top:auto;font-size:14px;font-weight:600;color:${x[4]}">Buka menu &rarr;</div></a>`).join('')}</section>
+ <section class="stats" aria-label="Ringkasan jumlah"><div class="card"><div class="sub">Jumlah pendaftar</div><div class="big">${D.pendaftar}</div><div class="sub" style="margin-top:6px">${D.atlet} terverifikasi &middot; ${D.menunggu} menunggu</div></div>
+ <div class="card"><div class="sub">Total atlet</div><div class="big">${D.atlet}</div><div class="sub" style="margin-top:6px">Kyorugi ${D.kyorugi} &middot; Poomsae ${D.poomsae}</div></div>
+ <div class="card"><div class="sub">Total kelas</div><div class="big">${D.kelas}</div><div class="sub" style="margin-top:6px">Kyorugi ${D.kelasKyorugi} &middot; Poomsae ${D.kelasPoomsae}</div></div></section>
+ <section class="two"><div class="card bx" id="bk"></div><div class="card" id="bp" style="overflow:hidden"></div></section>
+ <section class="card" style="overflow:hidden"><div style="padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px"><div><h2 class="h">Ringkasan data atlet</h2><div class="sub" id="rsub"></div></div>
+ <div style="display:flex;flex-wrap:wrap;gap:10px"><div><label class="lbl" for="rq" style="position:absolute;left:-9999px">Cari atlet</label><input id="rq" class="fld" placeholder="Cari nama atau dojang" style="width:230px" oninput="cariRA()"></div>
+ <div><label class="lbl" for="rk" style="position:absolute;left:-9999px">Dojang</label><select id="rk" class="fld" onchange="loadRA(1)"><option value="">Semua dojang</option>${D.kontingen.map(k=>`<option>${esc(k)}</option>`).join('')}</select></div>
+ <div><label class="lbl" for="rl" style="position:absolute;left:-9999px">Kelas</label><select id="rl" class="fld" onchange="loadRA(1)"><option value="">Semua kelas</option>${D.perKelas.map(k=>`<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join('')}</select></div></div></div>
+ <div id="ra"></div></section>`);
+ rekapKelas();rekapPelatih();loadRA(1)}
+function rekapKelas(){const L=EXP.k?D.perKelas:D.perKelas.slice(0,8),mx=Math.max(1,...D.perKelas.map(k=>k.jml));
+ $('#bk').innerHTML=`<div class="row"><h2 class="h">Atlet per kelas / under</h2>${D.perKelas.length>8?`<button class="btn" style="height:32px" onclick="EXP.k=!EXP.k;rekapKelas()">${EXP.k?'Ringkas':'Semua '+D.perKelas.length+' kelas'}</button>`:''}</div>
+ <div class="${EXP.k?'sc':''}" style="display:flex;flex-direction:column;gap:14px;margin-top:18px">${L.length?L.map(k=>`<div class="br3"><span>${esc(k.nama)}</span><div class="bar"><i style="width:${Math.round(k.jml/mx*100)}%"></i></div><b style="text-align:right">${k.jml}</b></div>`).join(''):'<div class="sub">Belum ada kelas. Sinkron peserta lalu buat kelas dari data.</div>'}</div>`}
+function rekapPelatih(){const L=EXP.p?D.pelatih:D.pelatih.slice(0,7);
+ $('#bp').innerHTML=`<div class="row" style="padding:20px 22px 14px"><h2 class="h">Pelatih dan jumlah atlet</h2>${D.pelatih.length>7?`<button class="btn" style="height:32px" onclick="EXP.p=!EXP.p;rekapPelatih()">${EXP.p?'Ringkas':'Semua '+D.pelatih.length}</button>`:''}</div>
+ <div class="ov ${EXP.p?'sc':''}"><table class="tb"><thead><tr><th>Nama pelatih</th><th>Dojang</th><th style="text-align:right">Atlet</th></tr></thead><tbody>${L.length?L.map(p=>`<tr><td>${esc(p.pelatih)}</td><td>${esc(p.kontingen)}</td><td style="text-align:right"><b>${p.jml}</b></td></tr>`).join(''):'<tr><td colspan="3" class="sub">Belum ada data.</td></tr>'}</tbody></table></div>`}
+function cariRA(){clearTimeout(cariRA.t);cariRA.t=setTimeout(()=>loadRA(1),300)}
+async function loadRA(pg){RA={q:v('rq'),kontingen:v('rk'),kelasId:v('rl'),page:pg};const r=await call('listPeserta',{q:RA.q,kontingen:RA.kontingen,kelasId:RA.kelasId,size:8,page:pg});
+ $('#rsub').textContent=`Menampilkan ${r.rows.length} dari ${r.total} atlet`;const pgs=Math.max(1,Math.ceil(r.total/8));
+ $('#ra').innerHTML=tabelPeserta(r.rows)+`<div class="row" style="padding:14px 22px;border-top:1px solid #eef2f6"><span class="sub">Halaman ${r.page} dari ${pgs}</span><span><button class="btn" style="height:34px" ${r.page<=1?'disabled':''} onclick="loadRA(${r.page-1})">Sebelumnya</button> <button class="btn" style="height:34px" ${r.page>=pgs?'disabled':''} onclick="loadRA(${r.page+1})">Berikutnya</button> <a href="#" class="crl" style="margin-left:8px;font-size:14px" onclick="go('peserta');return false">Lihat semua atlet &rarr;</a></span></div>`}
+function tabelPeserta(L){return `<div class="ov"><table class="tb"><thead><tr><th>Nama</th><th>Dojang</th><th>Pelatih</th><th>Kelas</th><th>BB (kg)</th><th>Status</th></tr></thead><tbody>${L.length?L.map(x=>`<tr><td>${esc(x.nama)}</td><td>${esc(x.kontingen)}</td><td>${esc(x.pelatih)}</td><td>${esc(x.kelas)}</td><td>${esc(x.bbDaftar)}</td><td>${x.cek?`<span class="tag wn" title="${esc(x.cek)}">Perlu dicek</span>`:`<span class="tag ${x.status=='LOLOS'?'ok':'nt'}">${x.status=='LOLOS'?'Lolos timbang':x.status=='SALAH_KELAS'?'Salah kelas':'Terdaftar'}</span>`}</td></tr>`).join(''):'<tr><td colspan="6" class="sub">Tidak ada atlet yang cocok.</td></tr>'}</tbody></table></div>`}
+
+/* ---------- hub ---------- */
+const TL={peserta:['users','Daftar Peserta','Sinkron dari database pendaftaran, cek dan validasi data.',1],kelas:['grid','Kelola Kelas dan Hari','Kelas dibentuk dari data pendaftaran, atur hari pertandingan.',1],salahkelas:['warn','Salah Kelas','Atlet yang beratnya di luar kelas, menunggu keputusan.'],
+ surat:['mail','Surat Pindah Kelas','Surat pernyataan pindah kelas untuk pelatih.'],jadwal:['cal','Jadwal dan Lapangan','Lapangan, urutan partai, dan estimasi waktu per hari.'],medali:['medal','Estimasi Medali','Kebutuhan medali dari jumlah atlet tiap kelas.',1],
+ timbang:['scale','Penimbangan','Timbang H-1 per hari, bisa dengan scan QR.',1],random:['shuffle','Random Weigh-In','Pilih atlet acak untuk ditimbang ulang.'],idcard:['card','ID Card','Template kartu atlet dengan foto dan QR code.'],akun:['key','Akun Petugas dan Pelatih','Akun untuk juri, timbang, desk, dan pelatih.'],
+ inspeksi:['clip','Inspeksi Desk','Cek kelengkapan atlet dan perlengkapan, bisa dengan scan QR.'],ruangtunggu:['hour','Ruang Tunggu','Panggil atlet dan catat kehadiran, bisa dengan scan QR.'],cekmasuk:['door','Cek Masuk Lapangan','Verifikasi di pintu lapangan dan beri izin masuk.'],
+ kontrol:['play','Kontrol Partai','Mulai, selesaikan, dan atur pemenang tiap partai.'],juri:['pen','TA Paper Wasit','Layar penilaian juri di tablet atau HP.'],live:['tv','Live Partai','Layar penonton: skor dan hasil terbaru.'],protes:['flag','Protes dan Banding','Pengajuan protes dan keputusannya.'],
+ rekapjuara:['trophy','Rekap Juara','Juara 1, 2, dan 3 tiap kelas dari hasil bagan.'],klasemen:['chart','Klasemen Medali','Perolehan medali tiap dojang.'],terbaik:['star','Pemain Terbaik','Atlet terbaik per kategori dan jenis kelamin.'],rekappertandingan:['list','Rekap Pertandingan','Hasil seluruh partai per hari dan lapangan.'],
+ rekappelatih:['ucheck','Rekap Pelatih','Atlet, hasil, dan medali tiap pelatih.'],sk:['doc','SK Kejuaraan','Surat keputusan juara dengan lampiran.'],sertifikat:['medal','Sertifikat dan Piagam','Sertifikat juara, peserta, dan pemain terbaik.'],pengambilan:['medal','Pengambilan Medali','Catat serah-terima medali ke pelatih.'],log:['arch','Log dan Ekspor','Riwayat perubahan serta ekspor Excel dan PDF.']};
+const HUB={pra:{t:'Pra Pertandingan',s:'Persiapan dari daftar peserta sampai siap bertanding.',c:'#1d4ed8',bg:'#dbeafe',g:[['Data peserta dan kelas','Dasar dari semua bagan dan jadwal.',['peserta','kelas','salahkelas','surat']],['Jadwal dan estimasi','Lapangan, urutan partai, dan kebutuhan medali.',['jadwal','medali']],['Timbang, kartu, dan akun','Persiapan hari pertandingan.',['timbang','random','idcard','akun']]]},
+ pertandingan:{t:'Pertandingan',s:'Bagan dan pelaksanaan, dari inspeksi sampai atlet bertanding.',c:'#b45309',bg:'#fef3c7',feat:1,g:[['Sebelum masuk lapangan','Atlet diperiksa, dipanggil, lalu diizinkan masuk.',['inspeksi','ruangtunggu','cekmasuk']],['Di lapangan','Pertandingan berlangsung dan dinilai.',['kontrol','juri','live','protes']]]},
+ pasca:{t:'Pasca Pertandingan',s:'Semua hasil kejuaraan: SK, sertifikat, dan rekap.',c:'#15803d',bg:'#dcfce7',g:[['Hasil dan rekap','Dihitung otomatis dari hasil bagan.',['rekapjuara','klasemen','terbaik','rekappertandingan','rekappelatih']],['Dokumen dan penyerahan','Dicetak setelah hasil final.',['sk','sertifikat','pengambilan']],['Arsip','Jejak data kejuaraan.',['log']]]}};
+function st(id){const d=D;
+ if(id=='peserta')return{m:`${d.atlet} atlet${d.sinkron&&d.sinkron.waktu?' &middot; sinkron '+esc(String(d.sinkron.waktu).slice(11,16)):''}`,p:d.cek?d.cek+' perlu dicek':(d.atlet?'Siap':'Belum ada data'),k:d.cek?'wn':(d.atlet?'ok':'nt')};
+ if(id=='kelas')return{m:`${d.kelas} kelas`,p:d.belumHari?d.belumHari+' belum diberi hari':(d.kelas?'Siap':'Belum ada kelas'),k:d.belumHari?'wn':(d.kelas?'ok':'nt')};
+ if(id=='timbang'){const t=d.timbang||{total:0,ditimbang:0,salah:0},sel=t.total&&t.ditimbang==t.total;return{m:`${t.ditimbang} dari ${t.total} atlet ditimbang`,p:t.salah?t.salah+' salah kelas':(!t.total?'Belum ada atlet':sel?'Selesai':'Berjalan'),k:t.salah?'wn':(sel?'ok':'nt')}}
+ if(id=='medali')return{m:'Dihitung otomatis dari jumlah atlet',p:'Siap',k:'ok'};
+ return{m:'Dibangun berikutnya',p:'Segera',k:'nt'}}
+function tile(id,h){const t=TL[id],s=st(id),inner=`<div class="tt1"><div class="ic" style="background:${h.bg}">${I(t[0],h.c)}</div><span class="st ${s.k}">${esc(s.p)}</span></div><div><div class="tt">${t[1]}</div><div class="sub" style="margin-top:3px;line-height:1.45">${t[2]}</div></div><div class="mt">${s.m}</div>`;
+ return t[3]?`<a href="#" class="card tile" onclick="go('${id}');return false">${inner}</a>`:`<div class="card tile off" aria-disabled="true">${inner}</div>`}
+function viewHub(k){const h=HUB[k];
+ const feat=h.feat?`<section class="card feat" aria-label="Bagan Pertandingan"><div class="l"><div style="display:flex;align-items:center;gap:14px"><div class="ic" style="width:56px;height:56px;background:${h.bg}">${I('bracket',h.c,28)}</div><div><div style="font-size:24px;font-weight:700">Bagan Pertandingan</div><div class="sub">Menu utama pertandingan</div></div></div>
+ <div style="font-size:14px;line-height:1.6;color:#334155">Susunan lawan tiap kelas, dikelompokkan per hari dan lapangan lengkap dengan estimasi waktu. Dibuat otomatis dari data peserta, lalu dikunci setelah technical meeting H-1.</div><div class="tags"><span class="st nt">${D.bagan.total} bagan</span><span class="st ok">${D.bagan.terkunci} terkunci</span><span class="st wn">${D.bagan.total-D.bagan.terkunci} masih draft</span></div><div class="tags" style="margin-top:auto"><button class="btn pr" onclick="go('bagan')">Buka bagan</button>${hariOpt().map(h=>`<button class="btn" onclick="BG.hari='${h}';go('bagan')">Hari ${h}</button>`).join('')}</div></div>
+ <div class="r"><svg viewBox="0 0 420 190" role="img" aria-label="Contoh bagan empat atlet menuju final" style="width:100%;height:auto;display:block"><text x="0" y="14" font-size="12" font-weight="700" fill="#334155">Kyorugi Prestasi Junior Putri U-44 &#183; contoh</text><g font-size="12" fill="#0f172a"><rect x="0" y="28" width="150" height="26" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="10" y="45">Atlet A &#183; Dojang 1</text><rect x="0" y="62" width="150" height="26" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="10" y="79">Atlet B &#183; Dojang 2</text><rect x="0" y="96" width="150" height="26" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="10" y="113">Atlet C &#183; Dojang 3</text><rect x="0" y="130" width="150" height="26" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="10" y="147">Atlet D &#183; Dojang 1</text><rect x="240" y="79" width="150" height="26" rx="6" fill="#fef3c7" stroke="#b45309"/><text x="250" y="96" font-weight="700">Final</text></g><path d="M150 41h20v34h-20M150 109h20v34h-20M170 58h30M170 126h30M200 58v68M200 92h40" fill="none" stroke="#94a3b8" stroke-width="1.5"/></svg></div></section>`:'';
+ frame([['Dasbor','dasbor'],[h.t]],h.t,h.s,feat+h.g.map(g=>`<section aria-label="${g[0]}"><div style="margin-bottom:12px"><h2 class="h">${g[0]}</h2><div class="sub">${g[1]}</div></div><div class="gt">${g[2].map(i=>tile(i,h)).join('')}</div></section>`).join(''),h.c)}
+
+/* ---------- daftar peserta ---------- */
+function viewPeserta(){frame([['Dasbor','dasbor'],['Pra Pertandingan','pra'],['Daftar Peserta']],'Daftar Peserta','Data atlet dari database pendaftaran.',`<section class="card bx"><div class="row" style="flex-wrap:wrap"><div><h2 class="h">Sinkron dari database pendaftaran</h2><div class="sub" id="sy" style="margin-top:2px"></div></div><button class="btn pr" id="bs" onclick="sinkron()">Sinkron sekarang</button></div><div id="sr"></div></section>
+ <section class="card" style="overflow:hidden"><div style="padding:18px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end"><div style="flex:1 1 240px"><label class="lbl" for="pq">Cari</label><input id="pq" class="fld" placeholder="nama, dojang, atau pelatih" oninput="cariP()"></div>
+ <div style="flex:1 1 200px"><label class="lbl" for="pk">Dojang</label><select id="pk" class="fld" onchange="loadP(1)"><option value="">Semua dojang</option>${D.kontingen.map(k=>`<option>${esc(k)}</option>`).join('')}</select></div>
+ <div style="flex:1 1 260px"><label class="lbl" for="pl">Kelas</label><select id="pl" class="fld" onchange="loadP(1)"><option value="">Semua kelas</option>${D.perKelas.map(k=>`<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join('')}</select></div>
+ <label class="cb"><input type="checkbox" id="pc" onchange="loadP(1)"> <span>Hanya yang perlu dicek${D.cek?' ('+D.cek+')':''}</span></label></div><div id="pt"></div></section>`);ringSy();loadP(1)}
+function ringSy(){const s=D.sinkron||{};$('#sy').textContent=s.waktu?`Terakhir: ${s.waktu} (${s.baru} baru, ${s.diperbarui} diperbarui, ${s.tetap} tidak berubah)`:'Belum pernah sinkron.'}
+function cariP(){clearTimeout(cariP.t);cariP.t=setTimeout(()=>loadP(1),300)}
+async function loadP(pg){const r=await call('listPeserta',{q:v('pq'),kontingen:v('pk'),kelasId:v('pl'),cek:$('#pc').checked,size:25,page:pg}),pgs=Math.max(1,Math.ceil(r.total/25));
+ $('#pt').innerHTML=tabelPeserta(r.rows)+`<div class="row" style="padding:14px 22px;border-top:1px solid #eef2f6"><span class="sub">${r.total} atlet &middot; halaman ${r.page} dari ${pgs}</span><span><button class="btn" style="height:34px" ${r.page<=1?'disabled':''} onclick="loadP(${r.page-1})">Sebelumnya</button> <button class="btn" style="height:34px" ${r.page>=pgs?'disabled':''} onclick="loadP(${r.page+1})">Berikutnya</button></span></div>`}
+async function sinkron(){const b=$('#bs');b.disabled=true;b.textContent='Menyinkron…';$('#sr').innerHTML='<p class="sub">Membaca database pendaftaran, bisa beberapa detik.</p>';let r;
+ try{r=await call('sinkronPeserta')}catch(e){b.disabled=false;b.textContent='Sinkron sekarang';$('#sr').innerHTML='';return}
+ await refD();b.disabled=false;b.textContent='Sinkron sekarang';ringSy();loadP(1);
+ const row=(k,n)=>`<tr><td>${k}</td><td style="text-align:right"><b>${n}</b></td></tr>`;
+ $('#sr').innerHTML=`<div class="ov" style="margin-top:14px"><table class="tb"><tbody>${row('Peserta baru',r.baru)}${row('Data diperbarui',r.diperbarui)}${row('Tidak berubah',r.tetap)}${row('Dilewati (belum terverifikasi)',r.belumVerifikasi)}${row('Duplikat dilewati',r.duplikat)}${row('Hilang dari sumber (ditandai)',r.hilang)}${row('Belum punya kelas',r.tanpaKelas)}${row('Perlu dicek',r.perluCek)}${row('Bagan otomatis (dibuat / dirapikan)',r.bagan?r.bagan.dibuat+' / '+r.bagan.diperbarui:'-')}</tbody></table></div>`+
+ (r.tanpaKelas?`<div class="help">Ada atlet yang kelasnya belum dibuat. <a href="#" class="crl" onclick="buatKelasData();return false">Buat kelas dari data pendaftaran</a></div>`:'')+
+ (r.kolomHilang&&r.kolomHilang.length?`<div class="tag er" style="margin-top:10px;white-space:normal">Kolom tidak ditemukan di sumber: ${r.kolomHilang.map(esc).join(', ')}. Periksa pemetaan kolom di Pengaturan.</div>`:'')+
+ (r.daftarCek.length?`<h3 style="margin:16px 0 8px;font-size:15px">Perlu dicek${r.perluCek>r.daftarCek.length?' (80 pertama)':''}</h3><div class="ov sc"><table class="tb"><thead><tr><th>Nama</th><th>Dojang</th><th>Catatan</th></tr></thead><tbody>${r.daftarCek.map(x=>`<tr><td>${esc(x.nama)}</td><td>${esc(x.kontingen)}</td><td>${esc(x.cek)}</td></tr>`).join('')}</tbody></table></div>`:'')}
+async function buatKelasData(){const r=await call('buatKelas');await refD();toast(`${r.kelasBaru} kelas dibuat, ${r.pesertaTerpasang} peserta dipasangkan ke kelas.`);viewPeserta()}
+
+/* ---------- kelola kelas ---------- */
+async function viewKelas(){KL=await call('listKelas');const U=D.usiaList||[],HO=hariOpt();
+ frame([['Dasbor','dasbor'],['Pra Pertandingan','pra'],['Kelola Kelas dan Hari']],'Kelola Kelas dan Hari','Daftar kelas yang dipakai bagan dan jadwal.',`<section class="card sec"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px"><div style="font-weight:700;font-size:15px">+ Tambah kelas baru</div>
+ <div class="fg"><div><label class="lbl" for="kg">Kategori</label><select id="kg" class="fld" onchange="kgUbah()"><option>Kyorugi</option><option>Poomsae</option></select></div><div><label class="lbl" for="kt">Tipe</label><select id="kt" class="fld"><option>Prestasi</option><option>Pemula</option></select></div>
+ <div><label class="lbl" for="ku">Kelas usia</label><select id="ku" class="fld">${U.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div><div><label class="lbl" for="kj">Jenis kelamin</label><select id="kj" class="fld"><option value="M">Putra</option><option value="F">Putri</option></select></div>
+ <div><label class="lbl" for="ks">Batas berat</label><select id="ks" class="fld"><option>Under</option><option>Over</option></select></div><div><label class="lbl" for="kb">Berat (kg)</label><input id="kb" class="fld" placeholder="mis. 44" inputmode="decimal"></div>
+ <div><label class="lbl" for="kh">Hari pertandingan</label><select id="kh" class="fld"><option value="">Belum ditentukan</option>${HO.map(h=>`<option value="${h}">Hari ${h}</option>`).join('')}</select></div><div><button class="btn gr" style="width:100%" onclick="tambahK()">+ Tambah ke daftar</button></div></div>
+ <div class="help" style="margin-top:-4px">Untuk Poomsae, batas dan berat tidak dipakai.</div></div>
+ <div class="row" style="flex-wrap:wrap"><div style="font-weight:700;font-size:15px" id="kct"></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div><label class="lbl" for="kq" style="position:absolute;left:-9999px">Cari kelas</label><input id="kq" class="fld" style="width:220px;height:38px" placeholder="Cari kelas" oninput="chipsK()"></div><button class="btn" style="height:38px" onclick="buatKelasData2()">Buat kelas dari data pendaftaran</button></div></div>
+ <div class="sub">Tombol H1/H2 mengubah hari pertandingan. Angka di sebelahnya adalah jumlah atlet di kelas itu.</div><div class="chips" id="kch"></div>
+ <div class="help">Kelas yang masih punya atlet tidak bisa dihapus. Pindahkan atletnya dulu.</div></section>`);chipsK();kgUbah()}
+const hariOpt=()=>Array.from({length:D.jumlahHari||2},(_,i)=>i+1);
+function kgUbah(){const p=v('kg')=='Poomsae';$('#ks').disabled=p;$('#kb').disabled=p}
+function chipsK(){const q=v('kq').toLowerCase(),L=KL.filter(k=>!q||k.nama.toLowerCase().includes(q));$('#kct').textContent=`Daftar kelas saat ini (${KL.length})`;
+ $('#kch').innerHTML=L.length?L.map(k=>`<span class="chip"><b>${esc(k.nama)}</b><button class="hs ${k.hari?'h'+k.hari:''}" onclick="cycHari('${k.id}')" title="Ubah hari pertandingan" aria-label="${esc(k.nama)}: ${k.hari?'Hari '+k.hari:'hari belum ditentukan'}. Klik untuk mengubah">${k.hari?'H'+k.hari:'H?'}</button><span class="jm">${k.jml}</span><button class="x" onclick="hapusK('${k.id}')" aria-label="Hapus kelas ${esc(k.nama)}">&times;</button></span>`).join(''):'<span class="sub">Belum ada kelas.</span>'}
+async function tambahK(){try{const r=await call('tambahKelas',{kategori:v('kg'),tipe:v('kt'),usia:v('ku'),gender:v('kj'),batas:v('ks'),berat:v('kb'),hari:v('kh')});toast(`Kelas "${r.nama}" ditambahkan${r.pesertaTerpasang?`, ${r.pesertaTerpasang} atlet dipasangkan`:''}.`);await refD();viewKelas()}catch(e){}}
+async function cycHari(id){const k=KL.find(x=>x.id==id),n=((Number(k.hari)||0)+1)>(D.jumlahHari||2)?'':(Number(k.hari)||0)+1;try{await call('aturHariKelas',{id:id,hari:n});k.hari=n;chipsK();refD()}catch(e){}}
+async function hapusK(id){const k=KL.find(x=>x.id==id);if(!await tanya(`Hapus kelas "${k.nama}"?`))return;try{await call('hapusKelas',{id:id});await refD();viewKelas()}catch(e){}}
+async function buatKelasData2(){try{const r=await call('buatKelas');await refD();toast(`${r.kelasBaru} kelas dibuat, ${r.pesertaTerpasang} peserta dipasangkan.`);viewKelas()}catch(e){}}
+
+/* ---------- pengaturan ---------- */
+const MAPL={nama:'Nama atlet',nisn:'NISN',nik:'NIK',gender:'Jenis kelamin',ttl:'Tempat, tanggal lahir',dojang:'Dojang (kontingen)',sekolah:'Sekolah',pelatih:'Pelatih',kategori:'Kategori utama',tipe:'Tipe kategori',usia:'Kelas usia',under:'Batas berat (Under/Over)',bb:'Berat badan',tb:'Tinggi badan',sabuk:'Sabuk',wa:'WhatsApp',status:'Status verifikasi',catatan:'Catatan gabung kelas'};
+const SEC=[['login','Tampilan halaman login'],['kolom','Kolom tabel publik'],['kelas','Kelola kelas pertandingan'],['aturan','Aturan kelas'],['sumber','Sumber pendaftaran']];
+async function viewPengaturan(sec){if(!CFGS)CFGS=await call('getPengaturan');
+ if(sec=='kelas'){go('kelas');return}
+ frame([['Dasbor','dasbor'],['Pengaturan']],'Pengaturan','Tampilan halaman login, kolom tabel publik, dan aturan kelas.',`<div class="setn"><nav aria-label="Bagian pengaturan" style="flex:0 0 250px;display:flex;flex-direction:column;gap:6px">${SEC.map(s=>`<button class="nv ${s[0]==sec?'on':''}" onclick="go('pengaturan','${s[0]}')">${s[1]}</button>`).join('')}<div class="nv" style="border:1.5px dashed #94a3b8;color:#475569;cursor:default">+ Pengaturan lain, ditambah nanti</div></nav><div style="flex:1 1 640px;min-width:0" id="sc"></div></div>`,'#334155');
+ ({periksa:secPeriksa,urutan:secUrutan,cetak:secCetak,login:secLogin,kolom:secKolom,aturan:secAturan,sumber:secSumber})[sec]()}
+function imgSlot(g,ratio,ph){const d=(ST.prev||{})[g];return `<div class="slot" style="width:100%;aspect-ratio:${ratio}">${d?`<img src="${d}" alt="">`:ph}</div>`}
+function secLogin(){const c=CFGS.cfg.tampilan,p=CFGS.pub;if(!ST.init){ST={init:1,logo:p.logo.g,tema:p.tema.g,sponsor:p.sponsor.map(s=>s.g),prev:{}};ST.prev[p.logo.g]=p.logo.d;ST.prev[p.tema.g]=p.tema.d;p.sponsor.forEach(s=>ST.prev[s.g]=s.d)}
+ $('#sc').innerHTML=`<section class="card sec"><div><h2 class="h">Tampilan halaman login</h2><div class="sub" style="margin-top:2px">Yang tampil pertama kali sebelum orang masuk.</div></div>
+ <div><label class="lbl" for="t_j">Judul (nama besar)</label><input id="t_j" class="fld" value="${esc(c.judul)}"></div><div><label class="lbl" for="t_s">Sub-judul (teks kecil)</label><input id="t_s" class="fld" value="${esc(c.subjudul)}"></div>
+ <div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div><label class="lbl" for="t_b">Batas akhir edit data</label><input id="t_b" type="date" class="fld" value="${esc(c.batasEdit)}"><div class="help">Setelah tanggal ini peserta tidak bisa diedit.</div></div><div><label class="lbl" for="t_w">Warna utama</label><input id="t_w" type="color" class="fld" style="padding:4px" value="${esc(c.warna)}"></div></div><hr class="hr">
+ <div><label class="lbl" for="f_logo">Logo / banner <span style="font-weight:400;color:#475569">(kosongkan jika tidak diubah)</span></label><input id="f_logo" type="file" accept="image/*" class="fld" style="padding-top:8px" onchange="pilihGbr('logo',this)"><div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:14px">
+ <div style="flex:1 1 360px"><div class="sub" style="margin-bottom:6px">Logo sekarang</div>${imgSlot(ST.logo,'16 / 5','Belum ada logo')}${ST.logo?`<button class="btn" style="height:34px;margin-top:8px" onclick="ST.logo='';secLogin()">Hapus logo</button>`:''}</div>
+ <div style="flex:1 1 240px"><div class="sub" style="margin-bottom:6px">Gambar tema pertandingan</div>${imgSlot(ST.tema,'16 / 9','Latar halaman login')}<input id="f_tema" type="file" accept="image/*" class="fld" style="padding-top:8px;margin-top:8px" onchange="pilihGbr('tema',this)">${ST.tema?`<button class="btn" style="height:34px;margin-top:8px" onclick="ST.tema='';secLogin()">Hapus gambar tema</button>`:''}</div></div></div><hr class="hr">
+ <div><div class="lbl">Sponsor</div><div class="chips">${ST.sponsor.map((g,i)=>`<div style="width:150px"><div class="slot" style="height:84px">${ST.prev[g]?`<img src="${ST.prev[g]}" alt="Sponsor ${i+1}">`:'Sponsor'}</div><button class="btn" style="height:32px;width:100%;margin-top:6px" onclick="ST.sponsor.splice(${i},1);secLogin()">Hapus</button></div>`).join('')}
+ <div style="width:150px"><label class="btn" for="f_sp" style="display:flex;align-items:center;justify-content:center;height:84px;border-style:dashed;cursor:pointer">+ Tambah sponsor</label><input id="f_sp" type="file" accept="image/*" style="position:absolute;left:-9999px" onchange="pilihGbr('sponsor',this)"></div></div><div class="help">Logo sponsor tampil di bagian bawah kartu login. Ukuran gambar diperkecil otomatis.</div></div>
+ <div style="display:flex;justify-content:flex-end"><button class="btn pr" onclick="simpanLogin()">Simpan</button></div></section>`}
+function kecil(file,mw,mh){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const r=Math.min(1,mw/im.width,mh/im.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));c.getContext('2d').drawImage(im,0,0,c.width,c.height);let d=c.toDataURL('image/png');if(d.length>400000)d=c.toDataURL('image/jpeg',0.8);ok(d)};im.src=fr.result};fr.readAsDataURL(file)})}
+async function pilihGbr(j,el){const f=el.files[0];if(!f)return;try{const d=await kecil(f,j=='tema'?1280:j=='sponsor'?320:900,j=='tema'?720:j=='sponsor'?160:300);const g=await call('simpanAset',{jenis:j,data:d});ST.prev[g]=d;if(j=='sponsor')ST.sponsor.push(g);else ST[j]=g;secLogin()}catch(e){toast('Gambar tidak bisa diproses.',1)}}
+async function simpanLogin(){try{CFGS=await call('savePengaturan',{tampilan:{judul:v('t_j'),subjudul:v('t_s'),warna:v('t_w'),batasEdit:v('t_b'),logo:ST.logo||'',tema:ST.tema||'',sponsor:ST.sponsor}});PUB=CFGS.pub;ST={};toast('Tampilan halaman login disimpan.');viewPengaturan('login')}catch(e){}}
+function secKolom(){const k=CFGS.kolom,on=new Set(CFGS.cfg.kolomPublik),cb=(id,l,c,d)=>`<label class="cb${d?' ds':''}"><input type="checkbox" id="${id}" ${c?'checked':''} ${d?'disabled':''}> <span>${esc(l)}</span>${d?`<span style="margin-left:auto">${I('key','#64748b',14)}</span>`:''}</label>`;
+ $('#sc').innerHTML=`<section class="card sec"><div><h2 class="h">Kolom tabel &ldquo;Lihat Peserta per Kelas&rdquo;</h2><div class="help" style="margin-top:4px">Centang kolom yang ditampilkan ke publik. Daftar mengikuti judul kolom di spreadsheet pendaftaran, termasuk kolom tambahan.</div></div>
+ <div><div class="lbl">Kolom umum</div><div class="cbs">${k.umum.map(x=>cb('c_'+x[0],x[1],on.has(x[0]))).join('')}</div></div>
+ <div><div class="lbl">Kolom tambahan dari spreadsheet pendaftaran</div><div class="cbs">${k.ekstra.length?k.ekstra.map((x,i)=>cb('cx_'+i,x,on.has('x:'+x))).join(''):'<span class="sub">Muncul otomatis setelah sinkron pertama.</span>'}</div></div>
+ <div><div class="lbl">Data sensitif (tidak bisa dibuka ke publik)</div><div class="cbs">${k.sens.map(x=>cb('s_'+x[0],x[1],false,1)).join('')}</div><div class="help">Hanya admin yang bisa melihat kolom ini di panel.</div></div>
+ <div style="display:flex;justify-content:flex-end"><button class="btn pr" onclick="simpanKolom()">Simpan</button></div></section>`}
+async function simpanKolom(){const k=CFGS.kolom,L=k.umum.filter(x=>$('#c_'+x[0]).checked).map(x=>x[0]).concat(k.ekstra.filter((x,i)=>$('#cx_'+i).checked).map(x=>'x:'+x));try{CFGS=await call('savePengaturan',{kolomPublik:L});toast('Kolom tabel publik disimpan.')}catch(e){}}
+function secAturan(){const c=CFGS.cfg,a=c.aturan,K=[...new Set(c.usia.map(r=>r.kelompok||r.nama))].flatMap(k=>[[k+'|M',k+' - Putra'],[k+'|F',k+' - Putri']]);ST.BK=K;ST.UN=c.usia.length+2;const FR=['Kyorugi|Prestasi','Kyorugi|Pemula','Poomsae|Prestasi','Poomsae|Pemula'].map(s=>{const q=s.split('|');return Object.assign({kategori:q[0],tipe:q[1],format:'bagan',maksAtlet:0,perunggu:2},(c.format||[]).find(r=>r.kategori==q[0]&&r.tipe==q[1])||{})});ST.FR=FR;
+ $('#sc').innerHTML=`<section class="card sec"><div><h2 class="h">Aturan kelas</h2><div class="sub" style="margin-top:2px">Dipakai untuk membentuk kelas dan memeriksa data atlet.</div></div>
+ <div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div><label class="lbl" for="a_m">Minimal peserta per kelas</label><input id="a_m" type="number" class="fld" value="${a.minPeserta}"></div><div><label class="lbl" for="a_h">Jumlah hari kejuaraan</label><input id="a_h" type="number" class="fld" value="${a.jumlahHari}"></div></div><hr class="hr"><div><div class="lbl">Format pertandingan per kategori dan tipe</div><div class="ov"><table class="tb"><thead><tr><th>Kategori</th><th>Tipe</th><th>Format</th><th>Maks. atlet per bagan</th><th>Medali perunggu</th></tr></thead><tbody>${FR.map((r,i)=>`<tr><td>${r.kategori}</td><td>${r.tipe}</td><td><select id="f${i}f" class="fld" style="min-width:190px"><option value="bagan"${r.format=='bagan'?' selected':''}>Bagan adu langsung</option><option value="ranking"${r.format=='ranking'?' selected':''}>Ranking nilai</option></select></td><td><input id="f${i}m" type="number" min="0" class="fld" style="min-width:90px" value="${r.maksAtlet||0}"></td><td><select id="f${i}p" class="fld" style="min-width:80px">${[0,1,2].map(n=>`<option${(r.perunggu==null?2:r.perunggu)==n?' selected':''}>${n}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>
+<div class="help">Maks. atlet adalah batas per bagan. Bila atlet di kelas melebihi batas, kelas dibagi otomatis menjadi pool yang seimbang (mis. 6 atlet menjadi 2 pool berisi 3 atlet; tiap pool punya final dan medalinya sendiri). Maks. 4 berarti bagan dimulai dari semifinal, dan 2 atlet langsung final. Isi 0 untuk tanpa batas; bila diisi, minimal 3. Ranking nilai tidak dibuatkan bagan. Jumlah perunggu akan dipakai Estimasi Medali dan Rekap Juara. Mengubah format langsung membuat atau menghapus bagan draft yang terkena (bagan terkunci tidak disentuh).</div></div><hr class="hr">
+ <div><div class="lbl">Kelas usia <span style="font-weight:400;color:#475569">(rentang tahun lahir; nilai awal diturunkan dari data contoh, mohon diperiksa)</span></div><div class="ov"><table class="tb"><thead><tr><th>Kelas usia</th><th>Dari tahun</th><th>Sampai tahun</th><th>Kelompok kelas berat</th></tr></thead><tbody>${Array.from({length:ST.UN},(_,i)=>{const r=c.usia[i]||{};return `<tr><td><input id="u${i}n" class="fld" value="${esc(r.nama||'')}"></td><td><input id="u${i}d" type="number" class="fld" style="min-width:90px" value="${esc(r.dari||'')}"></td><td><input id="u${i}s" type="number" class="fld" style="min-width:90px" value="${esc(r.sampai||'')}"></td><td><input id="u${i}k" class="fld" value="${esc(r.kelompok||'')}"></td></tr>`}).join('')}</tbody></table></div></div><hr class="hr">
+ <div><div class="lbl">Kelas berat resmi <span style="font-weight:400;color:#475569">(batas atas, pisahkan koma; kelas OVER dibentuk dari data. Hanya yang muncul di data contoh, tambahkan yang belum ada.)</span></div><div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${K.map((b,i)=>`<div><label class="lbl" for="b${i}">${esc(b[1])}</label><input id="b${i}" class="fld" value="${esc((c.berat[b[0]]||[]).join(', '))}"></div>`).join('')}</div></div>
+ <div style="display:flex;justify-content:flex-end"><button class="btn pr" onclick="simpanAturan()">Simpan</button></div></section>`}
+async function simpanAturan(){const usia=[];for(let i=0;i<ST.UN;i++){const n=v('u'+i+'n').trim();if(n)usia.push({nama:n,dari:v('u'+i+'d'),sampai:v('u'+i+'s'),kelompok:v('u'+i+'k').trim()||n})}
+ const berat={};ST.BK.forEach((b,i)=>berat[b[0]]=v('b'+i));try{CFGS=await call('savePengaturan',{aturan:{minPeserta:v('a_m'),jumlahHari:v('a_h')},format:ST.FR.map((r,i)=>({kategori:r.kategori,tipe:r.tipe,format:v('f'+i+'f'),maksAtlet:v('f'+i+'m'),perunggu:v('f'+i+'p')})),usia:usia,berat:berat});await refD();toast('Aturan kelas disimpan.');secAturan()}catch(e){}}
+function secSumber(){const s=CFGS.cfg.sumber;
+ $('#sc').innerHTML=`<section class="card sec"><div><h2 class="h">Sumber pendaftaran</h2><div class="sub" style="margin-top:2px">Spreadsheet database pendaftaran yang dibaca saat sinkron. Akun yang menjalankan skrip harus punya akses lihat ke spreadsheet itu.</div></div>
+ <div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div style="grid-column:1/-1"><label class="lbl" for="s_id">Spreadsheet (ID atau URL)</label><input id="s_id" class="fld" value="${esc(s.id)}"></div><div><label class="lbl" for="s_t">Nama tab</label><input id="s_t" class="fld" value="${esc(s.tab)}"></div><div><label class="lbl" for="s_s">Status yang disinkron</label><input id="s_s" class="fld" value="${esc(s.statusOk)}"></div><div><label class="lbl" for="s_h">Baris header</label><input id="s_h" type="number" class="fld" value="${esc(s.header)}"></div></div>
+ <div class="help">Pemetaan kolom: isi dengan judul kolom di spreadsheet pendaftaran (spasi dan huruf besar/kecil tidak berpengaruh). Kolom lain otomatis menjadi kolom tambahan.</div><div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${Object.keys(MAPL).map(k=>`<div><label class="lbl" for="m_${k}">${MAPL[k]}</label><input id="m_${k}" class="fld" value="${esc(s.map[k]||'')}"></div>`).join('')}</div>
+ <div style="display:flex;justify-content:flex-end"><button class="btn pr" onclick="simpanSumber()">Simpan</button></div></section>`}
+async function simpanSumber(){const map={};Object.keys(MAPL).forEach(k=>map[k]=v('m_'+k));try{CFGS=await call('savePengaturan',{sumber:{id:v('s_id'),tab:v('s_t'),statusOk:v('s_s'),header:v('s_h'),map:map}});toast('Sumber pendaftaran disimpan.')}catch(e){}}
+
+/* ---------- bagan pertandingan ---------- */
+const isAdm=()=>S.role=='superadmin'||S.role=='admin',trunc=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s},rn=(r,T)=>T-r==0?'Final':T-r==1?'Semifinal':T-r==2?'Perempat final':'Babak '+r;
+const filtB=()=>{const q=BG.q.toLowerCase();return BG.list.filter(k=>(!BG.hari||(BG.hari=='0'?!k.hari:String(k.hari)==BG.hari))&&(!BG.st||(BG.st=='draft'?k.ada&&!k.kunci:BG.st=='kunci'?k.kunci:!k.ada))&&(!q||k.nama.toLowerCase().includes(q)))};
+async function viewBagan(){BG.list=await call('baganDaftar');BG.pick=null;
+ frame([['Dasbor','dasbor'],['Pertandingan','pertandingan'],['Bagan Pertandingan']],'Bagan Pertandingan','Dibuat otomatis dari data peserta. Draft sampai dikunci setelah technical meeting H-1.',`<div id="bs"></div>
+ <div class="md"><section class="card kl" aria-label="Daftar kelas"><div class="kf"><div><label class="lbl" for="bq">Cari kelas</label><input id="bq" class="fld" value="${esc(BG.q)}" oninput="BG.q=this.value;listB()"></div>
+ <div style="display:flex;gap:10px"><div style="flex:1"><label class="lbl" for="bh">Hari</label><select id="bh" class="fld" onchange="BG.hari=this.value;listB()"><option value="">Semua</option>${hariOpt().map(h=>`<option value="${h}">Hari ${h}</option>`).join('')}<option value="0">Belum ditentukan</option></select></div>
+ <div style="flex:1"><label class="lbl" for="bt">Status</label><select id="bt" class="fld" onchange="BG.st=this.value;listB()"><option value="">Semua</option><option value="draft">Draft</option><option value="kunci">Terkunci</option><option value="belum">Belum ada bagan</option></select></div></div></div><div id="kl2" class="ks"></div></section>
+ <section id="bv" class="bv" aria-live="polite"></section></div>`,'#b45309');
+ $('#bh').value=BG.hari;$('#bt').value=BG.st;const f=filtB();if(!BG.sel||!BG.list.some(k=>k.id==BG.sel))BG.sel=f[0]?f[0].id:'';sumB();listB();await loadBracket()}
+function sumB(){const L=BG.list,ada=L.filter(k=>k.ada),kc=ada.filter(k=>k.kunci).length,bl=L.filter(k=>k.bisa&&!k.ada).length,th=L.filter(k=>!k.hari).length;
+ $('#bs').innerHTML=`<div class="chips"><span class="st nt">${ada.length} bagan</span><span class="st ok">${kc} terkunci</span><span class="st wn">${ada.length-kc} draft</span><span class="st nt">${bl} kelas belum punya bagan</span>${th?`<span class="st wn">${th} kelas belum diberi hari</span>`:''}${L.some(k=>k.pool>1)?`<span class="st nt">${L.filter(k=>k.pool>1).length} kelas dibagi pool</span>`:''}</div>`+
+ (isAdm()?`<div class="chips noprint" style="margin-top:12px"><button class="btn pr" onclick="autoB()">Bangun / rapikan semua bagan</button><button class="btn" onclick="kunciSemua(true)">Kunci semua bagan</button><button class="btn" onclick="kunciSemua(false)">Buka semua kunci</button></div><div class="help noprint">Bagan dirapikan otomatis selama draft. Kunci semua setelah technical meeting H-1.</div>`:'')}
+function listB(){const L=filtB();$('#kl2').innerHTML=L.length?L.map(k=>{const lb=!k.bisa?'Ranking nilai':k.kunci?'Terkunci':k.ada?'Draft':'Belum ada bagan',kk=!k.bisa?'nt':k.kunci?'ok':k.ada?'wn':'nt';
+ return `<button class="ki ${k.id==BG.sel?'on':''}" onclick="pilihB('${k.id}')"><b style="font-size:14px">${esc(k.nama)}</b><span class="sub">${k.atlet} atlet &middot; ${k.hari?'Hari '+k.hari:'hari belum ditentukan'}</span><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="st ${kk}">${lb}</span>${k.pool>1?`<span class="st nt">${k.pool} pool</span>`:''}</span></button>`}).join(''):'<div class="sub" style="padding:16px">Tidak ada kelas yang cocok.</div>'}
+async function pilihB(id){BG.sel=id;BG.pick=null;listB();await loadBracket()}
+async function loadBracket(){if(!BG.sel){BG.data=null;renderBracket();return}BG.data=await call('baganKelas',{kelasId:BG.sel});renderBracket()}
+function renderBracket(){const d=BG.data,k=BG.list.find(x=>x.id==BG.sel)||{};
+ if(!BG.sel){$('#bv').innerHTML='<div class="card bx sub">Belum ada kelas. Buat kelas di Pra Pertandingan.</div>';return}
+ if(!d||!d.partai.length){const why=!k.bisa?'Kelas ini memakai ranking nilai, bukan bagan adu langsung. Penilaian ranking dibangun sebagai modul tersendiri. Format bisa diubah di Pengaturan > Aturan kelas.':k.atlet<(D.minPeserta||2)?`Kelas ini baru punya ${k.atlet} atlet. Bagan dibuat otomatis begitu ada minimal ${D.minPeserta||2} atlet.`:'Bagan belum dibuat. Klik "Bangun / rapikan semua bagan".';
+  $('#bv').innerHTML=`<div class="dk"><b>${esc(k.nama||'')}</b></div><div class="card bx" style="margin-top:12px">${why}</div>`;return}
+ const adm=isAdm(),edit=adm&&!d.kelas.kunci&&!d.mulai,btn=adm?(d.kelas.kunci?`<button class="btn" onclick="kunciSatu('${d.kelas.id}',false)">Buka kunci</button>`:`${d.mulai?'':`<button class="btn" onclick="acakB('${d.kelas.id}')">Acak ulang</button> `}<button class="btn" onclick="kunciSatu('${d.kelas.id}',true)">Kunci bagan</button>`):'';
+ $('#bv').innerHTML=`<div class="dk"><div><b>${esc(d.kelas.nama)}</b><span style="color:#cbd5e1;font-size:13px"> &middot; ${k.atlet} atlet &middot; ${d.kelas.hari?'Hari '+d.kelas.hari:'hari belum ditentukan'}</span></div>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${k.pool>1?`<span class="st nt">${k.pool} pool</span>`:''}<span class="st ${d.kelas.kunci?'ok':'wn'}">${d.kelas.kunci?'Terkunci':'Draft'}</span><span class="noprint" style="display:flex;gap:8px">${btn}<button class="btn" onclick="window.print()">Cetak</button></span></div></div>
+ ${edit?`<div class="help noprint" style="margin-top:10px">Klik dua atlet di Babak 1 untuk menukar posisinya. Hanya bisa selama bagan masih draft.</div>`:''}<div id="bsvg">${bracketsHtml(d,edit)}</div>`}
+function bracketsHtml(d,edit){const gs=[...new Set(d.partai.map(x=>x.grup||''))].sort();let off=0;
+ return gs.map(g=>{const sub={kelas:d.kelas,partai:d.partai.filter(x=>(x.grup||'')==g)},n=new Set(sub.partai.flatMap(x=>[x.merahId,x.biruId]).filter(Boolean)).size,svg=svgBagan(sub,edit,off);off=sub.nextQ;
+  return (g?`<div class="row" style="margin-top:14px"><b>Pool ${g}</b><span class="sub">${n} atlet &middot; medali sendiri</span></div>`:'')+`<div class="bw">${svg}</div>`}).join('')}
+function slotSvg(x,sisi,i,edit,seq,by,W,H){const a=x[sisi],id=x[sisi+'Id'],y=i*H/2,menang=x.menang&&x.menang==id&&!x.bye,key=x.id+':'+sisi,sel=BG.pick==key;let label;
+ if(a)label=`<tspan font-weight="${menang?700:500}">${esc(trunc(a.nama,20))}</tspan><tspan font-size="10.5" fill="#64748b" dx="6">${esc(trunc(a.kontingen,12))}</tspan>`;
+ else if(x.ronde==1)label='<tspan fill="#94a3b8" font-style="italic">BYE</tspan>';
+ else{const f=by[(x.ronde-1)+'-'+(sisi=='merah'?2*x.nomor-1:2*x.nomor)];label=`<tspan fill="#64748b">Pemenang P${(f&&seq[f.id])||'?'}</tspan>`}
+ const act=edit&&x.ronde==1&&a;
+ return `<g${act?` role="button" tabindex="0" style="cursor:pointer" onclick="klikSlot('${x.id}','${sisi}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();klikSlot('${x.id}','${sisi}')}" aria-label="${esc(a.nama)}, ${esc(a.kontingen)}. Pilih untuk menukar posisi"`:''}><title>${a?esc(a.nama+' · '+a.kontingen):''}</title><rect x="1.5" y="${y+1.5}" width="${W-3}" height="${H/2-3}" rx="6" fill="${sel?'#fde68a':menang?'#dcfce7':'#fff'}"${sel?' stroke="#b45309" stroke-width="2"':''}/><rect x="1.5" y="${y+1.5}" width="4" height="${H/2-3}" rx="2" fill="${sisi=='merah'?'#2a6fdb':'#d62839'}"/><text x="13" y="${y+H/4+4.5}" font-size="12.5" fill="#0f172a">${label}</text></g>`}
+function svgBagan(d,edit,off){const W=232,H=52,GX=64,S1=70,TP=34,M=d.partai,T=Math.max(...M.map(x=>x.total)),by={},seq={},cy={};let q=off||0;
+ M.forEach(x=>by[x.ronde+'-'+x.nomor]=x);M.forEach(x=>{if(!x.bye)seq[x.id]=++q});
+ for(let r=1;r<=T;r++)M.filter(x=>x.ronde==r).forEach(x=>{cy[x.id]=r==1?TP+(x.nomor-1)*S1+S1/2:(cy[by[(r-1)+'-'+(2*x.nomor-1)].id]+cy[by[(r-1)+'-'+(2*x.nomor)].id])/2});
+ const n1=M.filter(x=>x.ronde==1).length,wd=T*(W+GX)-GX+4,ht=TP+n1*S1+8;let g='',ln='',hd='';
+ for(let r=1;r<=T;r++)hd+=`<text x="${(r-1)*(W+GX)+W/2}" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${rn(r,T)}</text>`;
+ M.forEach(x=>{const X=(x.ronde-1)*(W+GX),Y=cy[x.id]-H/2;
+  if(x.ronde<T){const nx=by[(x.ronde+1)+'-'+Math.ceil(x.nomor/2)];ln+=`<path d="M${X+W} ${cy[x.id]}h${GX/2}V${cy[nx.id]}h${GX/2}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>`}
+  g+=`<g transform="translate(${X},${Y})"><rect width="${W}" height="${H}" rx="8" fill="#fff" stroke="${x.bye?'#94a3b8':'#cbd5e1'}"${x.bye?' stroke-dasharray="4 3"':''}/>${slotSvg(x,'merah',0,edit,seq,by,W,H)}${slotSvg(x,'biru',1,edit,seq,by,W,H)}${x.bye?'':`<text x="${W-6}" y="-5" text-anchor="end" font-size="10.5" fill="#64748b">P${seq[x.id]}</text>`}</g>`});
+ d.nextQ=q;return `<svg viewBox="-3 0 ${wd+6} ${ht}" width="${wd+6}" height="${ht}" role="group" aria-label="Bagan ${esc(d.kelas.nama)}" style="display:block">${hd}${ln}${g}</svg>`}
+async function klikSlot(pid,sisi){const k=pid+':'+sisi;
+ if(!BG.pick){BG.pick=k;renderBracket();toast('Pilih atlet kedua untuk ditukar.');return}
+ if(BG.pick==k){BG.pick=null;renderBracket();return}
+ const a=BG.pick.split(':'),nm=async(id,s)=>{const m=BG.data.partai.find(x=>x.id==id);return m&&m[s]?m[s].nama:''};BG.pick=null;
+ if(!await tanya(`Tukar posisi "${nm(a[0],a[1])}" dengan "${nm(pid,sisi)}"?`)){renderBracket();return}
+ try{await call('tukarAtlet',{kelasId:BG.sel,a:{partai:a[0],sisi:a[1]},b:{partai:pid,sisi:sisi}});toast('Posisi atlet ditukar.');await loadBracket()}catch(e){renderBracket()}}
+async function refB(){BG.list=await call('baganDaftar');sumB();listB();refD()}
+async function autoB(){try{const r=await call('autoBaganAksi');toast(`Bagan: ${r.dibuat} dibuat, ${r.diperbarui} dirapikan, ${r.dihapus} dihapus${r.dilewati?`, ${r.dilewati} dilewati (sudah berjalan)`:''}.`);await refB();await loadBracket()}catch(e){}}
+async function kunciSemua(f){if(!await tanya(f?'Kunci semua bagan? Susunan tidak akan berubah lagi.':'Buka kunci semua bagan?'))return;try{const n=await call('kunciBagan',{semua:true,kunci:f});toast(`${n} bagan ${f?'dikunci':'dibuka'}.`);await refB();await loadBracket()}catch(e){}}
+async function kunciSatu(id,f){try{await call('kunciBagan',{kelasId:id,kunci:f});await refB();await loadBracket()}catch(e){}}
+async function acakB(id){if(!await tanya('Acak ulang susunan bagan kelas ini? Pertukaran manual akan hilang.'))return;try{await call('generateBagan',{kelasId:id});toast('Bagan diacak ulang.');await refB();await loadBracket()}catch(e){}}
+/* ---------- estimasi medali ---------- */
+let EM=null;
+async function viewMedali(){EM=await call('estimasiMedali');const T=EM.total,hs=EM.perHari;
+ const kt=(l,n,bg,fg)=>`<div class="card"><div class="sub">${l}</div><div class="big" style="color:${fg}">${n}</div></div>`;
+ frame([['Dasbor','dasbor'],['Pra Pertandingan','pra'],['Estimasi Medali']],'Estimasi Medali','Kebutuhan medali dihitung otomatis dari jumlah atlet tiap kelas.',
+ `<section class="stats" aria-label="Total medali">${kt('Emas',T.emas,'','#92400e')}${kt('Perak',T.perak,'','#334155')}${kt('Perunggu',T.perunggu,'','#9a3412')}${kt('Total medali',T.emas+T.perak+T.perunggu,'','#1e3a8a')}</section>
+ <section class="card bx"><div class="row" style="flex-wrap:wrap"><h2 class="h">Kebutuhan per hari</h2><span class="sub">${T.kelas} kelas &middot; ${T.pool} bagan/pool dihitung</span></div>
+ <div class="ov" style="margin-top:12px"><table class="tb"><thead><tr><th>Hari</th><th style="text-align:right">Kelas</th><th style="text-align:right">Emas</th><th style="text-align:right">Perak</th><th style="text-align:right">Perunggu</th><th style="text-align:right">Total</th></tr></thead><tbody>${hs.length?hs.map(x=>`<tr><td>${x.hari?'Hari '+x.hari:'Hari belum ditentukan'}</td><td style="text-align:right">${x.kelas}</td><td style="text-align:right">${x.emas}</td><td style="text-align:right">${x.perak}</td><td style="text-align:right">${x.perunggu}</td><td style="text-align:right"><b>${x.emas+x.perak+x.perunggu}</b></td></tr>`).join(''):'<tr><td colspan="6" class="sub">Belum ada kelas yang bisa dihitung.</td></tr>'}</tbody></table></div></section>
+ <section class="card" style="overflow:hidden"><div style="padding:18px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+ <div style="flex:1 1 220px"><label class="lbl" for="mq">Cari kelas</label><input id="mq" class="fld" oninput="tabM()"></div>
+ <div style="flex:1 1 140px"><label class="lbl" for="mh">Hari</label><select id="mh" class="fld" onchange="tabM()"><option value="">Semua</option>${hs.map(x=>`<option value="${x.hari||0}">${x.hari?'Hari '+x.hari:'Belum ditentukan'}</option>`).join('')}</select></div>
+ <div style="flex:1 1 140px"><label class="lbl" for="mk">Kategori</label><select id="mk" class="fld" onchange="tabM()"><option value="">Semua</option><option>Kyorugi</option><option>Poomsae</option></select></div>
+ <div style="flex:1 1 140px"><label class="lbl" for="mt">Tipe</label><select id="mt" class="fld" onchange="tabM()"><option value="">Semua</option><option>Prestasi</option><option>Pemula</option></select></div>
+ <button class="btn noprint" onclick="window.print()">Cetak</button></div><div id="mt2"></div></section>
+ ${EM.tanpaLawan.length?`<section class="card bx"><h2 class="h">Kelas tanpa lawan (tidak dihitung)</h2><div class="sub" style="margin:4px 0 12px">Kelas dengan atlet kurang dari minimal tidak mendapat bagan. Pindahkan atletnya atau gabung kelas agar ikut terhitung.</div><div class="chips">${EM.tanpaLawan.map(k=>`<span class="chip"><b>${esc(k.nama)}</b><span class="jm">${k.atlet} atlet &middot; ${k.hari?'Hari '+k.hari:'hari ?'}</span></span>`).join('')}</div></section>`:''}
+ <section class="card bx"><h2 class="h">Cara menghitung</h2><div class="sub" style="line-height:1.6;margin-top:6px">Setiap bagan atau pool mendapat 1 emas dan 1 perak. Perunggu sama dengan jumlah semifinalis yang kalah: pool 2 atlet tanpa perunggu, pool 3 atlet 1 perunggu, pool 4 atlet atau lebih 2 perunggu, dibatasi oleh pengaturan perunggu tiap format. Kelas yang dibagi menjadi pool dihitung terpisah, jadi kelas 6 atlet dalam 2 pool menghasilkan 2 emas. Kelas ranking nilai mendapat 1 emas, 1 perak, dan perunggu sesuai pengaturan (maksimal jumlah atlet dikurangi 2). Atlet salah kelas tidak dihitung. Aturan ada di Pengaturan > Aturan kelas.</div></section>`);tabM()}
+function tabM(){const q=v('mq').toLowerCase(),h=v('mh'),kt=v('mk'),tp=v('mt'),L=EM.kelas.filter(k=>(!h||String(k.hari||0)==h)&&(!kt||k.kategori==kt)&&(!tp||k.tipe==tp)&&(!q||k.nama.toLowerCase().includes(q))),s=f=>L.reduce((a,x)=>a+x[f],0);
+ $('#mt2').innerHTML=`<div class="ov"><table class="tb"><thead><tr><th>Kelas</th><th>Hari</th><th>Format</th><th style="text-align:right">Atlet</th><th style="text-align:right">Emas</th><th style="text-align:right">Perak</th><th style="text-align:right">Perunggu</th></tr></thead><tbody>${L.length?L.map(k=>`<tr><td>${esc(k.nama)}</td><td>${k.hari?'Hari '+k.hari:'-'}</td><td>${k.format=='bagan'?(k.pool>1?`Bagan &middot; ${k.pool} pool`:'Bagan'):'Ranking nilai'}</td><td style="text-align:right">${k.atlet}</td><td style="text-align:right">${k.emas}</td><td style="text-align:right">${k.perak}</td><td style="text-align:right">${k.perunggu}</td></tr>`).join(''):'<tr><td colspan="7" class="sub">Tidak ada kelas yang cocok.</td></tr>'}</tbody><tfoot><tr><td colspan="4"><b>Jumlah (${L.length} kelas)</b></td><td style="text-align:right"><b>${s('emas')}</b></td><td style="text-align:right"><b>${s('perak')}</b></td><td style="text-align:right"><b>${s('perunggu')}</b></td></tr></tfoot></table></div>`}
+/* ---------- penimbangan ---------- */
+let TB={hari:'',st:'',cur:null,recent:[]},CAM=null,tcT=null;
+const fB=n=>String(n).replace('.',',');
+function stT(x){return x.poomsae?'<span class="tag nt">Tanpa timbang</span>':x.status=='LOLOS'?'<span class="tag ok">Lolos</span>':x.status=='SALAH_KELAS'?'<span class="tag er">Salah kelas</span>':'<span class="tag wn">Belum ditimbang</span>'}
+async function viewTimbang(){const HO=hariOpt();
+ frame([['Dasbor','dasbor'],['Pra Pertandingan','pra'],['Penimbangan']],'Penimbangan','Timbang H-1 per hari. Hasil menentukan atlet tetap di kelasnya atau keluar dari bagan draft.',
+ `<div id="trs"></div><section class="card bx"><div class="row" style="flex-wrap:wrap"><h2 class="h">Stasiun timbang</h2><span class="sub">Scan QR di kartu atlet atau cari nama</span></div>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:flex-end"><div style="flex:1 1 280px"><label class="lbl" for="ts">Scan QR / cari nama atlet</label><input id="ts" class="fld" autocomplete="off" placeholder="Arahkan alat scanner ke sini atau ketik nama" oninput="cariT()" onkeydown="if(event.key==='Enter')enterT()"></div><button class="btn" onclick="camScan()">Buka kamera</button></div>
+ <div id="tcam" style="margin-top:12px"></div><div id="thit"></div><div id="tcard"></div><div id="tres"></div></section>
+ <section class="card" style="overflow:hidden"><div style="padding:18px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end"><div style="flex:1 1 140px"><label class="lbl" for="th">Hari</label><select id="th" class="fld" onchange="loadT(1)"><option value="">Semua</option>${HO.map(h=>`<option value="${h}">Hari ${h}</option>`).join('')}<option value="0">Belum ditentukan</option></select></div>
+ <div style="flex:1 1 170px"><label class="lbl" for="tst">Status</label><select id="tst" class="fld" onchange="loadT(1)"><option value="">Semua</option><option value="BELUM">Belum ditimbang</option><option value="LOLOS">Lolos</option><option value="SALAH_KELAS">Salah kelas</option></select></div>
+ <div style="flex:2 1 240px"><label class="lbl" for="tq">Cari di daftar</label><input id="tq" class="fld" oninput="cariL()"></div></div><div id="tl"></div></section>`);
+ $('#th').value=TB.hari;$('#tst').value=TB.st;renderKartuT();$('#ts').focus();loadT(1)}
+function cariL(){clearTimeout(cariL.t);cariL.t=setTimeout(()=>loadT(1),300)}
+async function loadT(pg){TB.hari=v('th');TB.st=v('tst');const r=await call('timbangDaftar',{hari:v('th'),status:v('tst'),q:v('tq'),size:25,page:pg}),pgs=Math.max(1,Math.ceil(r.total/25));
+ $('#trs').innerHTML='<div class="chips">'+(r.ringkas.length?r.ringkas.map(x=>`<span class="st ${x.total&&x.ditimbang==x.total?'ok':'nt'}">${x.hari?'Hari '+x.hari:'Hari belum ditentukan'}: ${x.ditimbang} dari ${x.total} ditimbang</span>${x.salah?`<span class="st wn">${x.salah} salah kelas</span>`:''}`).join(''):'<span class="sub">Belum ada atlet yang punya kelas.</span>')+'</div>';
+ $('#tl').innerHTML=`<div class="ov"><table class="tb"><thead><tr><th>Nama</th><th>Dojang</th><th>Kelas</th><th>Hari</th><th style="text-align:right">BB daftar</th><th style="text-align:right">BB timbang</th><th>Status</th><th></th></tr></thead><tbody>${r.rows.length?r.rows.map(x=>`<tr><td>${esc(x.nama)}</td><td>${esc(x.kontingen)}</td><td>${esc(x.kelas)}</td><td>${x.hari?'Hari '+x.hari:'-'}</td><td style="text-align:right">${esc(x.bbDaftar)}</td><td style="text-align:right">${esc(x.bbTimbang)}</td><td>${stT(x)}</td><td>${x.poomsae?'':`<button class="btn" style="height:34px" onclick="muatT('${x.id}')">${x.status=='TERDAFTAR'?'Timbang':'Timbang ulang'}</button>`}</td></tr>`).join(''):'<tr><td colspan="8" class="sub">Tidak ada atlet yang cocok.</td></tr>'}</tbody></table></div>
+ <div class="row" style="padding:14px 22px;border-top:1px solid #eef2f6"><span class="sub">${r.total} atlet &middot; halaman ${r.page} dari ${pgs}</span><span><button class="btn" style="height:34px" ${r.page<=1?'disabled':''} onclick="loadT(${r.page-1})">Sebelumnya</button> <button class="btn" style="height:34px" ${r.page>=pgs?'disabled':''} onclick="loadT(${r.page+1})">Berikutnya</button></span></div>`}
+function cariT(){clearTimeout(tcT);tcT=setTimeout(async()=>{const q=v('ts').trim();if(!q){$('#thit').innerHTML='';return}if(/^x[0-9a-f]{7}$/.test(q)||q.length<2)return;
+ const r=await call('timbangCari',{q:q});$('#thit').innerHTML=r.hasil.length?`<div class="chips" style="margin-top:12px">${r.hasil.map(a=>`<button class="chip" style="cursor:pointer" onclick="muatT('${a.id}')"><b>${esc(a.nama)}</b><span class="jm">${esc(a.kontingen)} &middot; ${esc(a.kelas)}</span></button>`).join('')}</div>`:'<div class="sub" style="margin-top:10px">Tidak ada atlet yang cocok.</div>'},300)}
+function enterT(){const q=v('ts').trim();if(/^x[0-9a-f]{7}$/.test(q))muatT(q)}
+async function muatT(id){try{const r=await call('timbangCari',{id:id});TB.cur=r.atlet;$('#thit').innerHTML='';$('#tres').innerHTML='';$('#ts').value='';renderKartuT();window.scrollTo(0,0)}catch(e){}}
+function renderKartuT(){const a=TB.cur,c=$('#tcard');if(!c)return;if(!a){c.innerHTML='';return}
+ c.innerHTML=`<div style="margin-top:16px;border:1px solid #e2e8f0;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end"><div style="flex:1 1 280px"><div style="font-size:20px;font-weight:700">${esc(a.nama)}</div><div class="sub">${esc(a.kontingen)} &middot; ${esc(a.pelatih||'-')}</div>
+ <div style="margin-top:8px;font-size:14px">Kelas <b>${esc(a.kelas)}</b>${a.poomsae?'':` &middot; batas ${fB(a.min)}&ndash;${a.max>=999?'tanpa batas atas':fB(a.max)} kg`} &middot; berat daftar ${esc(a.bbDaftar||'-')} kg</div>${a.status!='TERDAFTAR'&&!a.poomsae?`<div style="margin-top:8px">Sudah ditimbang: ${stT(a)} ${a.bbTimbang?esc(fB(a.bbTimbang))+' kg':''}</div>`:''}</div>
+ ${a.poomsae?'<div class="sub">Atlet Poomsae tidak ditimbang.</div>':`<div style="flex:0 1 220px"><label class="lbl" for="tb">Berat badan (kg)</label><input id="tb" class="fld" inputmode="decimal" style="font-size:22px;height:52px" onkeydown="if(event.key==='Enter')simpanT()"></div><button class="btn pr" style="height:52px" id="tsv" onclick="simpanT()">Simpan hasil</button>`}
+ <button class="btn" style="height:52px" onclick="TB.cur=null;renderKartuT();$('#ts').focus()">Batal</button></div>`;const b=$('#tb');if(b)b.focus()}
+async function simpanT(){const a=TB.cur,bb=v('tb').trim();if(!bb){toast('Isi berat badan.',1);return}const s=$('#tsv');s.disabled=true;
+ try{const r=await call('timbang',{pesertaId:a.id,bb:bb,jenis:a.status=='TERDAFTAR'?'RESMI':'ULANG'});TB.recent.unshift(r);TB.recent=TB.recent.slice(0,6);TB.cur=null;$('#tcard').innerHTML='';banT(r);$('#ts').focus();loadT(1);refD()}catch(e){const s2=$('#tsv');if(s2)s2.disabled=false}}
+function banT(r){const ok=r.hasil=='LOLOS';
+ $('#tres').innerHTML=`<div class="ban ${ok?'ok':'er'}" role="status" style="margin-top:16px"><div style="font-size:18px;font-weight:700">${ok?'LOLOS':'SALAH KELAS'} &middot; ${esc(r.nama)} &middot; ${fB(r.bb)} kg</div><div>Kelas ${esc(r.kelas.nama)} (${fB(r.kelas.min)}&ndash;${r.kelas.max>=999?'tanpa batas atas':fB(r.kelas.max)} kg).${ok?'':` ${r.saran?'Seharusnya masuk kelas: <b>'+esc(r.saran.nama)+'</b>.':'Belum ada kelas yang cocok untuk berat ini (buat di Kelola Kelas).'} ${r.kunci?'<b>Bagan kelas ini sudah terkunci, tangani manual.</b>':'Atlet dikeluarkan dari bagan draft sampai ada keputusan.'}`}</div></div>`+
+ (TB.recent.length>1?`<div class="sub" style="margin-top:12px">Sebelumnya: ${TB.recent.slice(1).map(x=>`${esc(x.nama)} ${fB(x.bb)} kg (${x.hasil=='LOLOS'?'lolos':'salah kelas'})`).join(' &middot; ')}</div>`:'')}
+async function camScan(){camStop();const b=$('#tcam');
+ try{CAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){b.innerHTML=`<div class="sub">Kamera tidak bisa dibuka (${esc(e.name)}). Gunakan alat scanner atau ketik nama.</div>`;return}
+ b.innerHTML='<video id="tv" playsinline muted></video><canvas id="tc" style="display:none"></canvas><button class="btn" onclick="camStop()">Tutup kamera</button>';
+ const vd=$('#tv'),cv=$('#tc'),cx=cv.getContext('2d',{willReadFrequently:true});vd.srcObject=CAM;await vd.play();let last='',lt=0;
+ const tick=()=>{if(!CAM)return;if(vd.readyState>=2&&window.jsQR){cv.width=vd.videoWidth;cv.height=vd.videoHeight;cx.drawImage(vd,0,0);const d=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(d.data,d.width,d.height);
+  if(r&&r.data&&(r.data!=last||Date.now()-lt>3000)){last=r.data;lt=Date.now();muatT(r.data.trim())}}requestAnimationFrame(tick)};tick()}
+function camStop(){if(CAM){CAM.getTracks().forEach(t=>t.stop());CAM=null}const b=$('#tcam');if(b)b.innerHTML=''}
+/* ===== TAMBAHAN: tempel di Index.html TEPAT DI ATAS baris  loginView();  paling bawah ===== */
+['kontrol','rekapjuara','klasemen'].forEach(id=>TL[id][3]=1);
+const stAsli=st; st=id=>['kontrol','rekapjuara','klasemen'].includes(id)?{m:'Dari hasil bagan',p:'Siap',k:'ok'}:stAsli(id);
+const goAsli=go; go=(r,a)=>{const f={kontrol:viewKontrol,rekapjuara:()=>viewRekap('juara'),klasemen:()=>viewRekap('klasemen')}[r];
+ if(!f)return goAsli(r,a);camStop();window.scrollTo(0,0);f()};
+let KP=[],KF={hari:'',st:'aktif'};
+
+async function viewKontrol(){KP=await call('kontrolList');
+ frame([['Dasbor','dasbor'],['Pertandingan','pertandingan'],['Kontrol Partai']],'Kontrol Partai','Mulai partai lalu pilih pemenang. Pemenang otomatis maju ke babak berikutnya.',
+ `<div class="fg"><div><label class="lbl" for="ph">Hari</label><select id="ph" class="fld" onchange="KF.hari=this.value;tabKP()"><option value="">Semua</option>${hariOpt().map(h=>`<option value="${h}">Hari ${h}</option>`).join('')}</select></div>
+ <div><label class="lbl" for="ps">Status</label><select id="ps" class="fld" onchange="KF.st=this.value;tabKP()"><option value="aktif">Belum selesai</option><option value="SELESAI">Selesai</option></select></div>
+ <div><button class="btn" onclick="viewKontrol()">Muat ulang</button></div></div><section class="card ov" id="kp"></section>`,'#b45309');
+ $('#ph').value=KF.hari;$('#ps').value=KF.st;tabKP()}
+
+function tabKP(){const L=KP.filter(x=>(!KF.hari||String(x.hari)==KF.hari)&&(KF.st=='SELESAI'?x.status=='SELESAI':x.status!='SELESAI'));
+ const atl=(x,a,warna)=>a?`<b style="color:${warna}">${esc(a.nama)}</b>${x.menang==a.id?' <span class="tag ok">Menang</span>':''}<div class="sub">${esc(a.kontingen)}</div>`:'<span class="sub">Menunggu pemenang</span>';
+ const aksi=x=>{if(!isAdm()||!x.merah||!x.biru)return'';
+  if(x.status=='SELESAI')return`<button class="btn" onclick="aksiP('${x.id}','batal')">Batalkan hasil</button>`;
+  return(x.status=='BERLANGSUNG'?'':`<button class="btn" onclick="aksiP('${x.id}','mulai')">Mulai</button> `)+
+  `<button class="btn" style="color:#1d4ed8" onclick="aksiP('${x.id}','menang','${x.merah.id}')">Biru menang</button> <button class="btn" style="color:#b91c1c" onclick="aksiP('${x.id}','menang','${x.biru.id}')">Merah menang</button>`};
+ $('#kp').innerHTML=`<table class="tb"><thead><tr><th>Kelas</th><th>Babak</th><th>Biru</th><th>Merah</th><th>Lapangan</th><th>Aksi</th></tr></thead><tbody>${L.length?L.map(x=>`<tr><td>${esc(x.kelas)}${x.grup?' · Pool '+esc(x.grup):''}<div class="sub">${x.hari?'Hari '+x.hari:''}</div></td><td>${rn(x.ronde,x.total)}${x.status=='BERLANGSUNG'?' <span class="tag wn">Berlangsung</span>':''}</td><td>${atl(x,x.merah,'#1d4ed8')}</td><td>${atl(x,x.biru,'#b91c1c')}</td><td>${esc(x.court)}</td><td style="white-space:nowrap">${aksi(x)}</td></tr>`).join(''):'<tr><td colspan="6" class="sub">Tidak ada partai.</td></tr>'}</tbody></table>`}
+
+async function aksiP(id,aksi,pemenang){const p={id:id,aksi:aksi,pemenang:pemenang};
+ if(aksi=='mulai'){const c=await isian('Lapangan (mis. A):','A');if(c===null)return;p.court=c}
+ else{const x=KP.find(y=>y.id==id);if(!await tanya(aksi=='batal'?'Batalkan hasil partai ini?':`Tetapkan ${(x.merah.id==pemenang?x.merah:x.biru).nama} sebagai pemenang?`))return}
+ try{await call('aturPartai',p);KP=await call('kontrolList');tabKP();refD()}catch(e){}}
+
+async function viewRekap(mode){const r=await call('rekapJuara'),j=mode=='juara';
+ const head=j?['Kelas','Medali','Nama','Dojang']:['Peringkat','Dojang','Emas','Perak','Perunggu'];
+ const data=j?r.juara.map(x=>[x.kelas,x.medali.toUpperCase(),x.nama,x.kontingen]):r.klasemen.map((x,i)=>[i+1,x.kontingen,x.emas,x.perak,x.perunggu]);
+ const judul=j?'Rekap Juara':'Klasemen Medali';
+ frame([['Dasbor','dasbor'],['Pasca Pertandingan','pasca'],[judul]],judul,'Dihitung dari partai yang sudah selesai.',
+ `<div class="noprint"><button class="btn" onclick="window.print()">Cetak</button></div><section class="card ov"><table class="tb"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${data.length?data.map(d=>`<tr>${d.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${head.length}" class="sub">Belum ada final yang selesai.</td></tr>`}</tbody></table></section>`,'#15803d')}
+
+/* ===== TAHAP 2: tempel di Index.html di atas  loginView();  (setelah blok tahap 1) ===== */
+const BARU=['idcard','salahkelas','akun'];
+BARU.forEach(id=>TL[id][3]=1);
+const st2=st; st=id=>BARU.includes(id)?{m:id=='idcard'?D.atlet+' atlet':'',p:'Siap',k:'ok'}:st2(id);
+const go2=go; go=(r,a)=>{if(S.role=='timbang'||S.role=='kontrol')r=S.role;
+ const f={idcard:viewKartu,salahkelas:viewSalah,akun:viewAkun}[r];if(!f)return go2(r,a);camStop();window.scrollTo(0,0);f()};
+const tabKP1=tabKP; tabKP=()=>{const r=S.role;if(r=='kontrol')S.role='admin';tabKP1();S.role=r};
+const PRA=t=>[['Dasbor','dasbor'],['Pra Pertandingan','pra'],[t]];
+
+/* ID Card */
+function viewKartu(){
+ frame(PRA('ID Card'),'ID Card','Kartu atlet dengan QR untuk dipindai saat penimbangan.',
+ `<style>.ids{display:grid;grid-template-columns:repeat(auto-fill,85mm);gap:5mm}.idc{width:85mm;height:54mm;background:#fff;border:1px solid #334155;border-radius:3mm;overflow:hidden;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.idh{background:${esc(PUB.warna||'#c8102e')};color:#fff;padding:2mm 3mm;font-size:11px;font-weight:700;height:11mm;overflow:hidden}.idb{display:flex;gap:3mm;padding:3mm;font-size:11px}.idb b{font-size:13px}</style>
+ <div class="fg noprint"><div><label class="lbl" for="ik">Dojang</label><select id="ik" class="fld" onchange="muatKartu(1)"><option value="">Semua</option>${D.kontingen.map(k=>`<option>${esc(k)}</option>`).join('')}</select></div>
+ <div><label class="lbl" for="il">Kelas</label><select id="il" class="fld" onchange="muatKartu(1)"><option value="">Semua</option>${D.perKelas.map(k=>`<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join('')}</select></div>
+ <div><button class="btn pr" onclick="window.print()">Cetak halaman ini</button></div></div><div id="ih" class="noprint"></div><div class="ids" id="ids"></div>`);
+ if(window.QRCode)return muatKartu(1);
+ const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+ s.onload=()=>muatKartu(1);s.onerror=()=>toast('Pustaka QR gagal dimuat.',1);document.head.appendChild(s)}
+async function muatKartu(pg){const r=await call('listPeserta',{kontingen:v('ik'),kelasId:v('il'),size:100,page:pg}),n=Math.max(1,Math.ceil(r.total/100));
+ $('#ih').innerHTML=`${r.total} atlet · halaman ${pg} dari ${n} ${pg>1?`<button class="btn" onclick="muatKartu(${pg-1})">Sebelumnya</button>`:''} ${pg<n?`<button class="btn" onclick="muatKartu(${pg+1})">Berikutnya</button>`:''}`;
+ $('#ids').innerHTML=r.rows.map(x=>`<div class="idc"><div class="idh">${esc(PUB.judul)}</div><div class="idb"><div class="qr" data-id="${esc(x.id)}"></div><div><b>${esc(x.nama)}</b><div>${esc(x.kontingen)}</div><div style="margin-top:2mm">${esc(x.kelas)}</div></div></div></div>`).join('');
+ document.querySelectorAll('.qr').forEach(e=>new QRCode(e,{text:e.dataset.id,width:96,height:96}))}
+
+/* Salah Kelas */
+async function viewSalah(){const L=await call('salahList');
+ frame(PRA('Salah Kelas'),'Salah Kelas','Pindahkan atlet ke kelas yang sesuai berat timbang, atau timbang ulang di menu Penimbangan.',
+ `<section class="card ov"><table class="tb"><thead><tr><th>Nama</th><th>Dojang</th><th>Kelas sekarang</th><th>BB</th><th>Pindah ke</th></tr></thead><tbody>${L.length?L.map(x=>`<tr><td>${esc(x.nama)}</td><td>${esc(x.kontingen)}</td><td>${esc(x.kelas)}</td><td>${x.bb} kg</td><td>${x.pilihan.length?`<select id="m${x.id}" class="fld" style="min-width:220px">${x.pilihan.map(c=>`<option value="${c.id}">${esc(c.nama)}</option>`).join('')}</select> <button class="btn pr" onclick="pindahS('${x.id}')">Pindahkan</button>`:'<span class="sub">Belum ada kelas yang cocok. Buat di Kelola Kelas.</span>'}</td></tr>`).join(''):'<tr><td colspan="5" class="sub">Tidak ada atlet salah kelas.</td></tr>'}</tbody></table></section>`)}
+async function pindahS(id){if(!await tanya('Pindahkan atlet ke kelas ini?'))return;try{await call('salahPindah',{id:id,kelasId:v('m'+id)});await refD();toast('Atlet dipindahkan.');viewSalah()}catch(e){}}
+
+/* Akun Petugas */
+let AK=[],AKid='';
+async function viewAkun(){AK=await call('akunList');AKid='';
+ frame(PRA('Akun Petugas'),'Akun Petugas','Admin: semua menu. Timbang: penimbangan saja. Kontrol: kontrol partai saja.',
+ `<section class="card bx"><div class="fg"><div><label class="lbl" for="au">Username</label><input id="au" class="fld" autocomplete="off"></div><div><label class="lbl" for="an">Nama</label><input id="an" class="fld"></div>
+ <div><label class="lbl" for="ap">Password</label><input id="ap" type="password" class="fld" autocomplete="new-password" placeholder="min. 8 karakter"></div><div><label class="lbl" for="ar">Peran</label><select id="ar" class="fld"><option value="timbang">Timbang</option><option value="kontrol">Kontrol</option><option value="admin">Admin</option><option value="superadmin">Super Admin</option></select></div>
+ <label class="cb"><input type="checkbox" id="aa" checked> Aktif</label><button class="btn pr" onclick="simpanA()">Simpan</button><button class="btn" onclick="viewAkun()">Baru</button></div><div class="help">Saat mengubah akun, kosongkan password bila tidak diganti.</div></section>
+ <section class="card ov"><table class="tb"><thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Status</th><th></th></tr></thead><tbody>${AK.map((x,i)=>`<tr><td>${esc(x.username)}</td><td>${esc(x.nama)}</td><td>${esc(x.role)}</td><td>${x.aktif?'Aktif':'Nonaktif'}</td><td><button class="btn" onclick="ubahA(${i})">Ubah</button></td></tr>`).join('')}</tbody></table></section>`)}
+function ubahA(i){const x=AK[i];AKid=x.id;$('#au').value=x.username;$('#au').disabled=true;$('#an').value=x.nama;$('#ar').value=x.role;$('#aa').checked=x.aktif;$('#ap').value=''}
+async function simpanA(){try{await call('akunSimpan',{id:AKid,username:v('au'),nama:v('an'),password:v('ap'),role:v('ar'),aktif:$('#aa').checked});toast('Akun disimpan.');viewAkun()}catch(e){}}
+
+
+/* ===== TAHAP 3: tempel di Index.html di atas  loginView();  (setelah blok tahap 2) ===== */
+const T3=['jadwal','inspeksi','ruangtunggu'],ALAT=['Dobok','Body protector','Head guard','Deker lengan & kaki','Sarung tangan & kaki','Pelindung gusi','Pelindung kemaluan','Kuku pendek, tanpa perhiasan'];
+T3.forEach(id=>TL[id][3]=1);
+const st3=st; st=id=>T3.includes(id)?{m:'',p:'Siap',k:'ok'}:st3(id);
+let HAL='',DA=null;
+const go3=go; go=(r,a)=>{if(S.role=='desk'&&!T3.slice(1).includes(r))r='inspeksi';HAL=r;
+ const f={jadwal:viewJadwal,inspeksi:viewInspeksi,ruangtunggu:viewRuang}[r];if(!f)return go3(r,a);camStop();window.scrollTo(0,0);f()};
+const opsiHari=()=>hariOpt().map(h=>`<option value="${h}">Hari ${h}</option>`).join('');
+const NAV=()=>`<div><button class="btn" onclick="go('inspeksi')">Inspeksi Desk</button> <button class="btn" onclick="go('ruangtunggu')">Ruang Tunggu</button></div>`;
+const SCAN=`<div style="display:flex;gap:10px;flex-wrap:wrap"><input id="ds" class="fld" style="flex:1 1 240px;width:auto" placeholder="Scan QR atau ketik nama, lalu Enter" onkeydown="if(event.key==='Enter')cariD()"><button class="btn" onclick="camScan()">Buka kamera</button></div><div id="tcam"></div><div id="dh"></div>`;
+
+/* Jadwal dan Lapangan */
+function viewJadwal(){frame([['Dasbor','dasbor'],['Pra Pertandingan','pra'],['Jadwal']],'Jadwal dan Lapangan','Susun setelah bagan dikunci. Bagan yang berubah perlu dijadwalkan ulang.',
+ `<div class="fg noprint"><div><label class="lbl">Hari</label><select id="jh" class="fld" onchange="muatJ()">${opsiHari()}</select></div><div><label class="lbl">Jumlah lapangan</label><input id="jl" type="number" class="fld" value="3"></div>
+ <div><label class="lbl">Jam mulai</label><input id="jm" type="time" class="fld" value="08:00"></div><div><label class="lbl">Menit per partai</label><input id="jd" type="number" class="fld" value="7"></div>
+ <button class="btn pr" onclick="susunJ()">Susun jadwal</button><button class="btn" onclick="window.print()">Cetak</button></div><section class="card ov" id="jt"></section>`);muatJ()}
+async function muatJ(){const L=await call('jadwalList',{hari:v('jh')});
+ $('#jt').innerHTML=`<table class="tb"><thead><tr><th>Lapangan</th><th>No</th><th>Jam</th><th>Kelas</th><th>Babak</th><th>Biru</th><th>Merah</th></tr></thead><tbody>${L.length?L.map(x=>`<tr><td>${esc(x.court||'-')}</td><td>${x.urutan||'-'}</td><td>${esc(x.jam||'-')}</td><td>${esc(x.kelas)}</td><td>${rn(x.babak,x.total)}</td><td>${esc(x.merah)}</td><td>${esc(x.biru)}</td></tr>`).join(''):'<tr><td colspan="7" class="sub">Belum ada partai di hari ini.</td></tr>'}</tbody></table>`}
+async function susunJ(){if(!await tanya('Susun ulang jadwal hari ini?'))return;try{const n=await call('jadwalSusun',{hari:v('jh'),lapangan:v('jl'),mulai:v('jm'),menit:v('jd')});toast(n+' partai dijadwalkan.');muatJ()}catch(e){}}
+
+/* Inspeksi Desk */
+function viewInspeksi(){frame([['Dasbor','dasbor'],['Pertandingan','pertandingan'],['Inspeksi Desk']],'Inspeksi Desk','Cek kelengkapan atlet sebelum masuk ruang tunggu.',`${NAV()}<section class="card bx">${SCAN}<div id="ik2"></div></section>`,'#b45309');$('#ds').focus()}
+async function cariD(){const q=v('ds').trim();if(!q)return;if(/^x[0-9a-f]{7}$/.test(q))return pilihD(q);
+ const r=await call('deskCari',{q:q});$('#dh').innerHTML=r.hasil.length?`<div class="chips" style="margin-top:10px">${r.hasil.map(a=>`<button class="chip" onclick="pilihD('${a.id}')"><b>${esc(a.nama)}</b> ${esc(a.kontingen)}</button>`).join('')}</div>`:'<div class="sub">Tidak ditemukan.</div>'}
+async function pilihD(id){if(HAL=='ruangtunggu')return setH(id,'HADIR');
+ try{DA=(await call('deskCari',{id:id})).atlet}catch(e){return}const i=DA.inspeksi,k=i?String(i.catatan).split(', '):[];$('#dh').innerHTML='';$('#ds').value='';
+ $('#ik2').innerHTML=`<h2 class="h" style="margin-top:16px">${esc(DA.nama)}</h2><div class="sub">${esc(DA.kontingen)} · ${esc(DA.kelas)} ${i?'· terakhir: '+esc(i.status):''}</div><div class="cbs" style="margin:12px 0">${ALAT.map(n=>`<label class="cb"><input type="checkbox" class="al" value="${esc(n)}" ${i&&!k.includes(n)?'checked':''}> <span>${esc(n)}</span></label>`).join('')}</div><button class="btn pr" onclick="simpanI()">Simpan</button>`}
+async function simpanI(){const kurang=[...document.querySelectorAll('.al')].filter(c=>!c.checked).map(c=>c.value).join(', ');
+ try{await call('inspeksiSimpan',{id:DA.id,kurang:kurang});toast(kurang?'Ditunda. Kurang: '+kurang:'Lulus inspeksi.',!!kurang);$('#ik2').innerHTML='';$('#ds').focus()}catch(e){}}
+
+/* Ruang Tunggu */
+function viewRuang(){frame([['Dasbor','dasbor'],['Pertandingan','pertandingan'],['Ruang Tunggu']],'Ruang Tunggu','20 partai berikutnya. Scan QR langsung menandai atlet hadir.',
+ `${NAV()}<div class="fg"><div><label class="lbl">Hari</label><select id="rh" class="fld" onchange="muatR()">${opsiHari()}</select></div><div><label class="lbl">Lapangan</label><select id="rc" class="fld" onchange="muatR()"><option value="">Semua</option>${[...'ABCDEFGH'].map(c=>`<option>${c}</option>`).join('')}</select></div><button class="btn" onclick="muatR()">Muat ulang</button></div><section class="card bx">${SCAN}</section><section class="card ov" id="rt"></section>`,'#b45309');muatR()}
+async function muatR(){const L=await call('ruangList',{hari:v('rh'),court:v('rc')});
+ const a=x=>`<b>${esc(x.nama)}</b><div class="sub">${esc(x.kontingen)}</div><span class="tag ${x.inspeksi=='LULUS'?'ok':'wn'}">Inspeksi: ${x.inspeksi||'belum'}</span> <span class="tag ${x.hadir=='HADIR'?'ok':x.hadir=='TIDAK_HADIR'?'er':'nt'}">${(x.hadir||'belum dipanggil').replace('_',' ')}</span><div style="margin-top:6px">${[['DIPANGGIL','Panggil'],['HADIR','Hadir'],['TIDAK_HADIR','Absen']].map(b=>`<button class="btn" style="height:32px;padding:0 10px" onclick="setH('${x.id}','${b[0]}')">${b[1]}</button>`).join(' ')}</div>`;
+ $('#rt').innerHTML=`<table class="tb"><thead><tr><th>Jadwal</th><th>Biru</th><th>Merah</th></tr></thead><tbody>${L.length?L.map(x=>`<tr><td><b>${esc(x.jam||'-')}</b> · Lap. ${esc(x.court||'-')}<div class="sub">${esc(x.kelas)}</div></td><td>${a(x.merah)}</td><td>${a(x.biru)}</td></tr>`).join(''):'<tr><td colspan="3" class="sub">Tidak ada partai menunggu.</td></tr>'}</tbody></table>`}
+async function setH(id,s){try{await call('hadirSimpan',{id:id,status:s});toast('Tersimpan: '+s.replace('_',' '));if($('#ds'))$('#ds').value='';muatR()}catch(e){}}
+
+/* Kamera dipakai bersama; lapangan dari jadwal dipakai Kontrol Partai; peran Desk di Akun */
+const muatT1=muatT; muatT=id=>HAL=='inspeksi'||HAL=='ruangtunggu'?pilihD(id):muatT1(id);
+const aksi1=aksiP; aksiP=async(id,aksi,w)=>{const x=KP.find(y=>y.id==id);if(aksi!='mulai'||!x.court)return aksi1(id,aksi,w);
+ try{await call('aturPartai',{id:id,aksi:aksi,court:x.court});KP=await call('kontrolList');tabKP()}catch(e){}};
+const akun1=viewAkun; viewAkun=async()=>{await akun1();$('#ar').insertAdjacentHTML('beforeend','<option value="desk">Desk</option>')};
+
+/* ===== TAHAP 4: tempel di Index.html di atas  loginView();  (setelah blok tahap 3) ===== */
+const T4=['cekmasuk','live','sertifikat'];
+T4.forEach(id=>TL[id][3]=1);
+const st4=st; st=id=>T4.includes(id)?{m:'',p:'Siap',k:'ok'}:st4(id);
+let LT=null;
+const go4=go; go=(r,a)=>{clearInterval(LT);const boleh=S.role=='admin'||S.role=='superadmin'||(S.role=='desk'&&r=='cekmasuk');
+ const f={cekmasuk:viewMasuk,live:viewLive,sertifikat:viewSert}[r];if(!f||!boleh)return go4(r,a);HAL=r;camStop();window.scrollTo(0,0);f()};
+const tombolMasuk=()=>$('main .ttl').insertAdjacentHTML('beforeend','<button class="btn" style="margin-top:8px" onclick="go(\'cekmasuk\')">Cek Masuk Lapangan</button>');
+const vI=viewInspeksi; viewInspeksi=()=>{vI();tombolMasuk()};
+const vR=viewRuang; viewRuang=()=>{vR();tombolMasuk()};
+
+/* Cek Masuk */
+function viewMasuk(){frame([['Dasbor','dasbor'],['Pertandingan','pertandingan'],['Cek Masuk']],'Cek Masuk Lapangan','Scan QR atlet di pintu lapangan.',`${NAV()}<section class="card bx">${SCAN}<div id="mk2"></div></section>`,'#b45309');$('#ds').focus()}
+async function pilihM(id){let d;try{d=await call('masukCek',{id:id})}catch(e){return}
+ const m=d.partai,ok=m&&d.inspeksi=='LULUS'&&d.ruang=='HADIR';$('#dh').innerHTML='';$('#ds').value='';
+ $('#mk2').innerHTML=`<div class="ban ${ok?'ok':'er'}" style="margin-top:16px"><div style="font-size:20px;font-weight:700">${esc(d.nama)} · ${esc(d.kontingen)}</div>
+ <div>${m?`${esc(m.kelas)} · Lapangan ${esc(m.court||'-')} · ${esc(m.jam||'-')} · Sudut ${m.sudut}`:'Tidak ada partai yang menunggu.'}</div><div>Inspeksi: ${esc(d.inspeksi||'belum')} · Ruang tunggu: ${esc(d.ruang||'belum')}</div>
+ ${ok?(m.sudah?'<b>Sudah diizinkan masuk.</b>':`<button class="btn gr" style="margin-top:10px" onclick="izinM('${d.id}')">Izinkan masuk</button>`):'<b>Belum boleh masuk.</b>'}</div>`}
+async function izinM(id){try{await call('masukIzin',{id:id});toast('Diizinkan masuk.');pilihM(id)}catch(e){}}
+const muatT2=muatT; muatT=id=>HAL=='cekmasuk'?pilihM(id):muatT2(id);
+const pilihD1=pilihD; pilihD=id=>HAL=='cekmasuk'?pilihM(id):pilihD1(id);
+
+/* Live Partai */
+function viewLive(){frame([['Dasbor','dasbor'],['Pertandingan','pertandingan'],['Live']],'Live Partai','Diperbarui otomatis tiap 10 detik.',`<div><button class="btn" onclick="document.documentElement.requestFullscreen().catch(()=>toast('Layar penuh tidak didukung.',1))">Layar penuh</button></div><div id="lv"></div>`,'#b45309');
+ muatL();LT=setInterval(()=>{if(!S||HAL!='live'||!$('#lv'))return clearInterval(LT);muatL()},10000)}
+async function muatL(){const r=await call('liveData');if(!$('#lv'))return;
+ const sisi=(x,s,w)=>`<div style="flex:1;background:${w};color:#fff;border-radius:10px;padding:14px;opacity:${x.menang&&x.menang!=s?.45:1}"><div style="font-size:22px;font-weight:700">${x[s]?esc(x[s].nama):'-'}</div><div>${x[s]?esc(x[s].kontingen):''}${x.menang==s?' · MENANG':''}</div></div>`;
+ const kartu=x=>`<div class="card bx"><b>Lapangan ${esc(x.court)}</b> <span class="sub">${esc(x.kelas)} · ${rn(x.babak,x.total)}</span><div style="display:flex;gap:10px;margin-top:10px">${sisi(x,'merah','#1d4ed8')}${sisi(x,'biru','#c1121f')}</div></div>`;
+ $('#lv').innerHTML=`<h2 class="h">Sedang berlangsung</h2><div class="two" style="margin:10px 0 22px">${r.jalan.map(kartu).join('')||'<div class="sub">Belum ada partai berlangsung.</div>'}</div><h2 class="h">Hasil terbaru</h2><div class="two" style="margin-top:10px">${r.hasil.map(kartu).join('')||'<div class="sub">Belum ada hasil.</div>'}</div>`}
+
+/* Sertifikat */
+let SR=[];
+function viewSert(){frame([['Dasbor','dasbor'],['Pasca Pertandingan','pasca'],['Sertifikat']],'Sertifikat dan Piagam','Cetak A4 landscape, skala 100%, grafis latar aktif.',
+ `<style>.srt{width:297mm;height:209mm;background:#fff;border:4mm double ${esc(PUB.warna||'#c8102e')};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4mm;margin-bottom:8mm;break-after:page}.srt img{max-height:28mm}@media print{@page{size:A4 landscape;margin:0}body{background:#fff}.wrap,.pg{padding:0;margin:0;max-width:none;gap:0}.srt{margin:0}}</style>
+ <div class="fg noprint"><div><label class="lbl">Jenis</label><select id="sj" class="fld" onchange="muatS(1)"><option value="juara">Juara</option><option value="peserta">Peserta</option></select></div><div><label class="lbl">Nama penanda tangan</label><input id="sn" class="fld" oninput="gambarS()"></div><div><label class="lbl">Jabatan</label><input id="sb" class="fld" value="Ketua Panitia" oninput="gambarS()"></div><button class="btn pr" onclick="window.print()">Cetak</button></div><div id="sh2" class="noprint"></div><div class="ov" id="sr2"></div>`,'#15803d');muatS(1)}
+async function muatS(pg){let info='';
+ if(v('sj')=='juara'){const r=await call('rekapJuara');SR=r.juara.map(x=>({nama:x.nama,kontingen:x.kontingen,gelar:'JUARA '+{emas:1,perak:2,perunggu:3}[x.medali],kelas:x.kelas}));info=SR.length+' sertifikat juara'}
+ else{const r=await call('listPeserta',{size:100,page:pg}),n=Math.max(1,Math.ceil(r.total/100));SR=r.rows.map(x=>({nama:x.nama,kontingen:x.kontingen,gelar:'PESERTA',kelas:x.kelas}));
+  info=`Halaman ${pg} dari ${n} ${pg>1?`<button class="btn" onclick="muatS(${pg-1})">Sebelumnya</button>`:''} ${pg<n?`<button class="btn" onclick="muatS(${pg+1})">Berikutnya</button>`:''}`}
+ $('#sh2').innerHTML=info;gambarS()}
+function gambarS(){$('#sr2').innerHTML=SR.map(x=>`<div class="srt">${PUB.logo.d?`<img src="${PUB.logo.d}" alt="">`:''}<div style="font-size:36px;font-weight:700;letter-spacing:.1em">SERTIFIKAT</div><div>Diberikan kepada</div><div style="font-size:32px;font-weight:700">${esc(x.nama)}</div><div>${esc(x.kontingen)}</div><div style="font-size:22px;font-weight:700">${x.gelar}</div><div>${esc(x.kelas)}</div><div>${esc(PUB.judul)}<br>${esc(PUB.subjudul)}</div><div style="margin-top:14mm"><b>${esc(v('sn')||'(..............................)')}</b><br>${esc(v('sb'))}</div></div>`).join('')||'<div class="sub">Belum ada data.</div>'}
+
+/* ===== TAHAP 5: tempel di Index.html di atas  loginView();  (setelah blok tahap 4) ===== */
+const T5=['sk','rekappelatih','pengambilan'];
+T5.forEach(id=>TL[id][3]=1);
+const st5=st; st=id=>T5.includes(id)?{m:'',p:'Siap',k:'ok'}:st5(id);
+let RL=null;
+const go5=go; go=(r,a)=>{const f={sk:viewSK,rekappelatih:viewPelatih,pengambilan:viewAmbil}[r];
+ if(!f||(S.role!='admin'&&S.role!='superadmin'))return go5(r,a);clearInterval(LT);HAL=r;camStop();window.scrollTo(0,0);f()};
+const PASCA=t=>[['Dasbor','dasbor'],['Pasca Pertandingan','pasca'],[t]];
+const TBL=(h,d)=>`<table class="tb"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${d.length?d.join(''):`<tr><td colspan="${h.length}" class="sub">Belum ada data.</td></tr>`}</tbody></table>`;
+const CETAK='<div class="noprint"><button class="btn" onclick="window.print()">Cetak</button></div>';
+
+async function viewPelatih(){RL=await call('rekapLanjut');
+ frame(PASCA('Rekap Pelatih'),'Rekap Pelatih','Jumlah atlet dan medali tiap pelatih.',`${CETAK}<section class="card ov">${TBL(['Pelatih','Dojang','Atlet','Emas','Perak','Perunggu'],
+ RL.pelatih.map(x=>`<tr><td>${esc(x.pelatih)}</td><td>${esc(x.kontingen)}</td><td>${x.atlet}</td><td>${x.emas}</td><td>${x.perak}</td><td>${x.perunggu}</td></tr>`))}</section>`,'#15803d')}
+
+async function viewAmbil(){RL=await call('rekapLanjut');
+ frame(PASCA('Pengambilan Medali'),'Pengambilan Medali','Catat serah-terima medali per dojang.',`${CETAK}<section class="card ov">${TBL(['Dojang','Emas','Perak','Perunggu','Status','Penerima'],
+ RL.dojang.map((x,i)=>`<tr><td>${esc(x.kontingen)}</td><td>${x.emas}</td><td>${x.perak}</td><td>${x.perunggu}</td><td><span class="tag ${x.status=='SUDAH'?'ok':'wn'}">${x.status=='SUDAH'?'Sudah diambil':x.status=='BERUBAH'?'Perolehan berubah':'Belum'}</span><div class="sub">${esc(x.waktu)}</div></td><td>${esc(x.penerima)} <button class="btn noprint" onclick="serahM(${i})">Catat</button></td></tr>`))}</section>`,'#15803d')}
+async function serahM(i){const d=RL.dojang[i],n=await isian('Nama penerima medali untuk '+d.kontingen+':',d.penerima||'');if(!n)return;
+ try{await call('serahMedali',{kontingen:d.kontingen,penerima:n});toast('Serah-terima dicatat.');viewAmbil()}catch(e){}}
+
+async function viewSK(){RL=await call('rekapLanjut');
+ const fld=(id,l,val)=>`<div><label class="lbl">${l}</label><input id="${id}" class="fld" value="${esc(val)}" oninput="gambarSK()"></div>`;
+ frame(PASCA('SK Kejuaraan'),'SK Kejuaraan','Surat keputusan juara beserta lampiran.',`<style>.skd{background:#fff;padding:12mm;font:12pt 'Times New Roman',serif;line-height:1.5}.skd h3{text-align:center;margin:0}.skd table{width:100%;border-collapse:collapse;font-size:11pt}.skd td,.skd th{border:1px solid #000;padding:3px 6px;text-align:left}.skd thead{display:table-header-group}@media print{@page{size:A4;margin:12mm}body{background:#fff}.skd{padding:0}}</style>
+ ${RL.belum?`<div class="ban er noprint">${RL.belum} bagan belum menyelesaikan final, jadi lampiran belum lengkap.</div>`:''}
+ <div class="fg noprint">${fld('kn','Nomor SK','')}${fld('kt','Tempat','')}${fld('kd','Tanggal','')}${fld('kp','Nama penanda tangan','')}${fld('kj','Jabatan','Ketua Panitia')}<button class="btn pr" onclick="window.print()">Cetak</button></div><div class="card skd" id="skd"></div>`,'#15803d');gambarSK()}
+function gambarSK(){const nama=esc(PUB.judul)+(PUB.subjudul?' '+esc(PUB.subjudul):'');
+ $('#skd').innerHTML=`<h3>SURAT KEPUTUSAN</h3><h3>Nomor: ${esc(v('kn')||'....................')}</h3><h3>tentang Penetapan Juara ${nama}</h3>
+ <p><b>Menimbang:</b> seluruh hasil pertandingan perlu ditetapkan secara resmi.<br><b>Memperhatikan:</b> hasil pertandingan pada ${nama}.</p><h3>MEMUTUSKAN</h3><p><b>Menetapkan:</b> nama-nama dalam lampiran sebagai juara ${nama}. Keputusan ini berlaku sejak tanggal ditetapkan.</p>
+ <div style="margin:10mm 0 0 55%">Ditetapkan di ${esc(v('kt')||'..........')}<br>pada tanggal ${esc(v('kd')||'..........')}<br>${esc(v('kj'))}<div style="height:22mm"></div><b>${esc(v('kp')||'(..............................)')}</b></div>
+ <h3 style="break-before:page;margin:0 0 4mm">LAMPIRAN: DAFTAR JUARA</h3><table><thead><tr><th>Kelas</th><th>Juara</th><th>Nama</th><th>Dojang</th></tr></thead><tbody>${RL.juara.map(x=>`<tr><td>${esc(x.kelas)}</td><td>${{emas:'I',perak:'II',perunggu:'III'}[x.medali]}</td><td>${esc(x.nama)}</td><td>${esc(x.kontingen)}</td></tr>`).join('')}</tbody></table>`}
+
+/* ===== TAHAP 6: tempel di Index.html di atas  loginView();  (setelah blok tahap 5) ===== */
+const T6=['surat','random'];
+T6.forEach(id=>TL[id][3]=1);
+const st6=st; st=id=>T6.includes(id)?{m:'',p:'Siap',k:'ok'}:st6(id);
+const go6=go; go=(r,a)=>{const adm=S.role=='admin'||S.role=='superadmin',f={surat:adm&&viewSurat,random:(adm||S.role=='timbang')&&viewAcak}[r];
+ if(!f)return go6(r,a);clearInterval(LT);HAL=r;camStop();window.scrollTo(0,0);f()};
+const vT=viewTimbang; viewTimbang=()=>{const h=vT();$('main .ttl').insertAdjacentHTML('beforeend','<button class="btn" style="margin-top:8px" onclick="go(\'random\')">Random Weigh-In</button>');return h};
+
+/* Surat Pindah Kelas */
+let SP=null;
+const SURAT0={judul:'SURAT PERNYATAAN PINDAH KELAS',ttd:'Pelatih, Ketua Pertandingan',isi:'Yang bertanda tangan di bawah ini, pelatih dari dojang {dojang}, menerangkan bahwa atlet:\n\nNama : {nama}\nBerat timbang : {bb} kg\nKelas terdaftar : {kelas_asal}\nKelas tujuan : {kelas_tujuan}\n\ndisetujui untuk dipindahkan ke kelas tujuan pada {kejuaraan}. Pernyataan ini dibuat dengan sadar dan tanpa paksaan.\n\nTanggal: {tanggal}'};
+async function viewSurat(){SP=await call('suratData');const f=SP.format||SURAT0;
+ frame([['Dasbor','dasbor'],['Pra Pertandingan','pra'],['Surat Pindah Kelas']],'Surat Pindah Kelas','Cetak sebelum atlet dipindahkan di menu Salah Kelas.',
+ `<style>.srp{background:#fff;padding:14mm;font:12pt 'Times New Roman',serif;line-height:1.6}@media print{@page{size:A4;margin:14mm}body{background:#fff}.srp{padding:0;border:0}}</style>
+ <section class="card bx noprint"><label class="lbl">Judul</label><input id="pj" class="fld" value="${esc(f.judul)}" oninput="gambarSP()"><label class="lbl" style="margin-top:10px">Isi surat</label><textarea id="pi" class="fld" style="height:250px;padding:10px" oninput="gambarSP()">${esc(f.isi)}</textarea>
+ <div class="help">Kata dalam kurung kurawal terisi otomatis: {nama} {dojang} {pelatih} {bb} {kelas_asal} {kelas_tujuan} {kejuaraan} {tanggal}</div><label class="lbl" style="margin-top:10px">Penanda tangan (pisahkan koma)</label><input id="pt2" class="fld" value="${esc(f.ttd)}" oninput="gambarSP()">
+ <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn gr" onclick="simpanSP()">Simpan format</button><button class="btn" onclick="resetSP()">Format awal</button></div></section>
+ <div class="fg noprint"><div><label class="lbl">Atlet</label><select id="pa" class="fld" onchange="gambarSP()"><option value="">Surat kosong</option>${SP.atlet.map((x,i)=>`<option value="${i}">${esc(x.nama)} (${esc(x.kontingen)})</option>`).join('')}</select></div><div><label class="lbl">Kelas tujuan</label><input id="pk2" class="fld" placeholder="otomatis" oninput="gambarSP()"></div><button class="btn pr" onclick="window.print()">Cetak</button></div>
+ <div class="help noprint">Teks surat di bawah juga bisa diklik dan diubah langsung sebelum dicetak. Ubahan langsung ini tidak disimpan.</div><div class="card srp" id="sp" contenteditable="true"></div>`);gambarSP()}
+function gambarSP(){const x=SP.atlet[v('pa')]||{},titik='....................';
+ const d={nama:x.nama,dojang:x.kontingen,pelatih:x.pelatih,bb:x.bb,kelas_asal:x.kelas,kelas_tujuan:v('pk2')||(x.pilihan&&x.pilihan[0]||{}).nama,kejuaraan:PUB.judul,tanggal:new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})};
+ $('#sp').innerHTML=`<h3 style="text-align:center">${esc(v('pj'))}</h3><div style="white-space:pre-wrap">${esc(v('pi')).replace(/\{(\w+)\}/g,(m,k)=>k in d?esc(d[k]||titik):m)}</div><div style="display:flex;justify-content:space-around;text-align:center;margin-top:14mm">${v('pt2').split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<div>${esc(t)}<div style="height:24mm"></div>(${t.toLowerCase()=='pelatih'&&x.pelatih?esc(x.pelatih):titik})</div>`).join('')}</div>`}
+async function simpanSP(){try{await call('suratSimpan',{judul:v('pj'),isi:v('pi'),ttd:v('pt2')});toast('Format surat disimpan.')}catch(e){}}
+function resetSP(){$('#pj').value=SURAT0.judul;$('#pi').value=SURAT0.isi;$('#pt2').value=SURAT0.ttd;gambarSP()}
+
+/* Random Weigh-In */
+function viewAcak(){frame([['Dasbor','dasbor'],['Pra Pertandingan','pra'],['Random Weigh-In']],'Random Weigh-In','Dipilih acak dari atlet yang lolos timbang. Hasil gagal tidak mengubah bagan otomatis.',
+ `<div class="fg noprint"><div><label class="lbl">Hari</label><select id="wh" class="fld" onchange="muatW()">${opsiHari()}</select></div><div><label class="lbl">Jumlah atlet</label><input id="wn" type="number" class="fld" value="5"></div><div><label class="lbl">Toleransi (kg)</label><input id="wt" class="fld" value="0"></div><button class="btn pr" onclick="pilihW()">Pilih acak</button><button class="btn" onclick="window.print()">Cetak daftar</button></div><section class="card ov" id="wl"></section>`);muatW()}
+async function muatW(){const L=await call('acakList',{hari:v('wh')});
+ $('#wl').innerHTML=TBL(['Nama','Dojang','Kelas','Hasil','Timbang'],L.map(x=>`<tr><td>${esc(x.nama)}</td><td>${esc(x.kontingen)}</td><td>${esc(x.kelas)}<div class="sub">${fB(x.min)} - ${x.max>=999?'bebas':fB(x.max)} kg</div></td><td><span class="tag ${x.status=='LOLOS'?'ok':x.status=='GAGAL'?'er':'wn'}">${x.status}</span><div class="sub">${esc(x.catatan)}</div></td><td class="noprint"><input id="w${x.id}" class="fld" style="width:90px" inputmode="decimal"> <button class="btn" onclick="timbangW('${x.id}')">Simpan</button></td></tr>`))}
+async function pilihW(){try{await call('acakPilih',{hari:v('wh'),jumlah:v('wn')});muatW()}catch(e){}}
+async function timbangW(id){try{await call('acakTimbang',{id:id,bb:v('w'+id),toleransi:v('wt')});toast('Hasil dicatat.');muatW()}catch(e){}}
+
+/* ===== TAHAP 7: tempel di Index.html di atas  loginView();  (setelah blok tahap 6) ===== */
+const T7=['protes','rekappertandingan','terbaik','log','juri'];
+T7.forEach(id=>TL[id][3]=1);
+const st7=st; st=id=>T7.includes(id)?{m:'',p:'Siap',k:'ok'}:st7(id);
+const go7=go; go=(r,a)=>{if(S.role=='juri')r='juri';const f={protes:vProtes,rekappertandingan:vHasil,terbaik:vTerbaik,log:vLog,juri:vJuri}[r];
+ if(!f||!['admin','superadmin','juri'].includes(S.role))return go7(r,a);clearInterval(LT);HAL=r;camStop();window.scrollTo(0,0);f()};
+const HLM=(t,body)=>frame([['Dasbor','dasbor'],[t]],t,'',body);
+const INP=(id,l,x)=>`<div><label class="lbl">${l}</label><input id="${id}" class="fld" value="${esc(x||'')}"></div>`;
+
+let PR=null,PRid='';
+async function vProtes(){PR=await call('protesData');PRid='';
+ HLM('Protes dan Banding',`<section class="card bx"><label class="lbl">Aturan protes (bisa diubah)</label><textarea id="pa0" class="fld" style="height:80px;padding:8px" placeholder="Batas waktu, biaya, pemutus">${esc(PR.aturan)}</textarea><button class="btn" style="margin-top:8px" onclick="simpanPA()">Simpan aturan</button></section>
+ <section class="card bx"><div class="fg">${INP('r1','Partai / kelas')}${INP('r2','Dojang')}${INP('r3','Pemohon')}${INP('r4','Biaya')}${INP('r5','Alasan')}<div><label class="lbl">Status</label><select id="r6" class="fld"><option>DIAJUKAN</option><option>DITERIMA</option><option>DITOLAK</option></select></div>${INP('r7','Keputusan')}${INP('r8','Pemutus')}<button class="btn pr" onclick="simpanPR()">Simpan</button><button class="btn" onclick="vProtes()">Baru</button></div></section>
+ <section class="card ov">${TBL(['Waktu','Partai','Dojang','Alasan','Status','Keputusan',''],PR.daftar.map((x,i)=>`<tr><td>${esc(x.waktu)}</td><td>${esc(x.partai)}</td><td>${esc(x.dojang)}</td><td>${esc(x.alasan)}</td><td>${esc(x.status)}</td><td>${esc(x.keputusan)}</td><td><button class="btn" onclick="ubahPR(${i})">Ubah</button></td></tr>`))}</section>`)}
+const PK=['partai','dojang','pemohon','biaya','alasan','status','keputusan','pemutus'];
+function ubahPR(i){const x=PR.daftar[i];PRid=x.id;PK.forEach((k,j)=>$('#r'+(j+1)).value=x[k]||'');window.scrollTo(0,0)}
+async function simpanPR(){const p={id:PRid};PK.forEach((k,j)=>p[k]=v('r'+(j+1)));try{await call('protesSimpan',p);toast('Protes disimpan.');vProtes()}catch(e){}}
+async function simpanPA(){try{await call('protesAturan',{aturan:v('pa0')});toast('Aturan disimpan.')}catch(e){}}
+
+async function vHasil(){const L=(await call('kontrolList')).filter(x=>x.status=='SELESAI');
+ HLM('Rekap Pertandingan',`${CETAK}<section class="card ov">${TBL(['Hari','Lapangan','Kelas','Babak','Biru','Merah','Pemenang'],L.map(x=>`<tr><td>${x.hari||'-'}</td><td>${esc(x.court||'-')}</td><td>${esc(x.kelas)}</td><td>${rn(x.ronde,x.total)}</td><td>${esc((x.merah||{}).nama)}</td><td>${esc((x.biru||{}).nama)}</td><td><b>${esc(((x.merah&&x.menang==x.merah.id?x.merah:x.biru)||{}).nama)}</b></td></tr>`))}</section>`)}
+
+let TR=null;
+async function vTerbaik(){TR=await call('terbaikData');const g=[...new Set(TR.calon.map(x=>x.grup))];
+ HLM('Pemain Terbaik',`<div class="help">Calon adalah peraih emas, diurutkan dari jumlah kemenangan. Pilihan akhir ditentukan panitia.</div>${CETAK}<section class="card ov">${TBL(['Kelompok','Pemain terbaik'],g.map((n,i)=>`<tr><td>${esc(n)}</td><td><select class="fld pt" data-g="${esc(n)}"><option value="">Belum dipilih</option>${TR.calon.filter(x=>x.grup==n).map(x=>`<option value="${x.id}" ${TR.pilihan[n]==x.id?'selected':''}>${esc(x.nama)} (${esc(x.kontingen)}), ${x.menang} menang</option>`).join('')}</select></td></tr>`))}</section><button class="btn pr noprint" onclick="simpanTR()">Simpan pilihan</button>`)}
+async function simpanTR(){const p={};document.querySelectorAll('.pt').forEach(e=>{if(e.value)p[e.dataset.g]=e.value});try{await call('terbaikSimpan',{pilihan:p});toast('Pilihan disimpan.')}catch(e){}}
+
+let LG=[];
+async function vLog(){LG=await call('logData');HLM('Log',`<input id="lq" class="fld" placeholder="Cari di 300 catatan terakhir" oninput="tabLog()"><section class="card ov" id="lt"></section>`);tabLog()}
+function tabLog(){const q=v('lq').toLowerCase();$('#lt').innerHTML=TBL(['Waktu','Pengguna','Aksi','Detail'],LG.filter(x=>[x.user,x.aksi,x.detail].join(' ').toLowerCase().includes(q)).map(x=>`<tr><td>${esc(x.waktu)}</td><td>${esc(x.user)}</td><td>${esc(x.aksi)}</td><td>${esc(x.detail)}</td></tr>`))}
+
+let JK='';
+async function vJuri(){const d=await call('juriData',{kelasId:JK}),adm=d.admin;
+ HLM('Penilaian Juri (Poomsae)',`<select id="jk" class="fld" onchange="JK=this.value;vJuri()"><option value="">Pilih kelas</option>${d.kelas.map(k=>`<option value="${k.id}" ${k.id==JK?'selected':''}>${esc(k.nama)}</option>`).join('')}</select>
+ ${d.final?'<div class="ban ok">Nilai kelas ini sudah final.</div>':''}<section class="card ov">${TBL(['Atlet','Akurasi (0-4)','Presentasi (0-6)',adm?'Rata-rata':''],d.atlet.map(x=>`<tr><td><b>${esc(x.nama)}</b><div class="sub">${esc(x.kontingen)}</div></td><td><input id="a${x.id}" class="fld" inputmode="decimal" value="${x.saya?x.saya.a:''}"></td><td><input id="p${x.id}" class="fld" inputmode="decimal" value="${x.saya?x.saya.p:''}"></td><td>${d.final?'':`<button class="btn" onclick="nilaiJ('${x.id}')">Kirim</button>`}${adm?`<div><b>${x.total}</b> dari ${x.juri} juri</div>`:''}</td></tr>`))}</section>
+ ${adm&&JK?`<button class="btn pr" onclick="finalJ(${!d.final})">${d.final?'Buka kembali':'Finalkan hasil'}</button>`:''}`)}
+async function nilaiJ(id){try{await call('juriNilai',{id:id,a:v('a'+id),p:v('p'+id)});toast('Nilai terkirim.')}catch(e){}}
+async function finalJ(sah){if(!await tanya(sah?'Finalkan hasil kelas ini?':'Buka kembali penilaian?'))return;try{await call('juriFinal',{kelasId:JK,sah:sah});vJuri()}catch(e){}}
+
+const akun2=viewAkun; viewAkun=async()=>{await akun2();$('#ar').insertAdjacentHTML('beforeend','<option value="juri">Juri</option>')};
+
+/* ===== TAHAP 8: tempel di Index.html di atas  loginView();  (setelah blok tahap 7) ===== */
+document.head.insertAdjacentHTML('beforeend','<style>@media print{.bw{overflow:visible}.bw svg{max-width:100%;height:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}.blk{break-inside:avoid}.dk{-webkit-print-color-adjust:exact;print-color-adjust:exact}.blk+.blk{break-before:page}}</style>');
+
+/* Kotak juara di ujung bagan */
+const svg0=svgBagan; svgBagan=(d,edit,off)=>{const s=svg0(d,edit,off),m=s.match(/viewBox="-3 0 (\d+) (\d+)"/);if(!m)return s;
+ const w=+m[1],h=+m[2],x=w-10,y=34+(h-42)/2,f=d.partai.find(p=>p.ronde==p.total);
+ const j=f&&f.status=='SELESAI'&&f.menang?(f.menang==f.merahId?f.merah:f.biru):null;
+ const kotak=`<text x="${x+140}" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Juara</text><path d="M${x} ${y}h40" stroke="#94a3b8" stroke-width="1.5"/><rect x="${x+40}" y="${y-24}" width="200" height="48" rx="8" fill="${j?'#fef3c7':'#fff'}" stroke="${j?'#b45309':'#cbd5e1'}" stroke-width="1.5"/>`+
+  (j?`<text x="${x+140}" y="${y-3}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">${esc(trunc(j.nama,24))}</text><text x="${x+140}" y="${y+14}" text-anchor="middle" font-size="11" fill="#475569">${esc(trunc(j.kontingen,28))}</text>`:`<text x="${x+140}" y="${y+4}" text-anchor="middle" font-size="12" fill="#94a3b8">Menunggu final</text>`);
+ return s.replace(m[0],`viewBox="-3 0 ${w+240} ${h}"`).replace(`width="${w}"`,`width="${w+240}"`).replace('</svg>',kotak+'</svg>')};
+
+/* Tampilkan dan cetak semua bagan */
+const sumB0=sumB; sumB=()=>{sumB0();$('#bs').insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="btn" onclick="semuaB()">Tampilkan semua bagan</button></div>')};
+async function semuaB(){const ids=filtB().filter(k=>k.ada).map(k=>k.id);if(!ids.length)return toast('Tidak ada bagan pada filter ini.',1);
+ let L;try{L=await call('baganSemua',{ids:ids})}catch(e){return}
+ $('#bv').innerHTML=`<div class="noprint" style="margin-bottom:10px"><b>${L.length} bagan</b> <button class="btn pr" onclick="window.print()">Cetak semua</button></div>`+L.map(d=>`<div class="blk" style="margin-bottom:18px"><div class="dk"><b>${esc(PUB.judul)} · ${esc(d.kelas.nama)}</b><span>${d.kelas.hari?'Hari '+d.kelas.hari:''}</span></div>${bracketsHtml(d,false)}</div>`).join('')}
+
+/* Kelola Data (khusus Super Admin) */
+let KD={jenis:'Peserta',q:'',rows:[],id:''};
+const NMJ={Peserta:'Peserta',Kelas:'Kelas',Timbang:'Riwayat timbang',Hadir:'Inspeksi, kehadiran, medali',Catatan:'Protes dan nilai juri',Users:'Akun'};
+const DARI={'Dasbor Admin':'Peserta','Daftar Peserta':'Peserta','Kelola Kelas dan Hari':'Kelas','Penimbangan':'Timbang','Random Weigh-In':'Hadir','Inspeksi Desk':'Hadir','Ruang Tunggu':'Hadir','Cek Masuk Lapangan':'Hadir','Pengambilan Medali':'Hadir','Protes dan Banding':'Catatan','Penilaian Juri (Poomsae)':'Catatan','Akun Petugas':'Users'};
+const frame0=frame; frame=(c,t,s,body,ac)=>{frame0(c,t,s,body,ac);if(S.role=='superadmin'&&DARI[t])$('main .ttl').insertAdjacentHTML('beforeend',`<button class="btn" style="margin-top:8px" onclick="KD.jenis='${DARI[t]}';KD.q='';go('data')">Edit / Hapus data</button>`)};
+const go8=go; go=(r,a)=>{if(r!='data'||S.role!='superadmin')return go8(r,a);clearInterval(LT);HAL=r;camStop();window.scrollTo(0,0);vData()};
+function vData(){frame([['Dasbor','dasbor'],['Kelola Data']],'Kelola Data','Khusus Super Admin. Data yang dihapus tidak bisa dikembalikan.',
+ `<div class="fg"><div><label class="lbl">Jenis data</label><select id="dj" class="fld" onchange="KD.jenis=this.value;muatKD()">${Object.keys(NMJ).map(k=>`<option value="${k}" ${k==KD.jenis?'selected':''}>${NMJ[k]}</option>`).join('')}</select></div><div><label class="lbl">Cari</label><input id="dq" class="fld" value="${esc(KD.q)}" onkeydown="if(event.key==='Enter')muatKD()"></div><button class="btn" onclick="muatKD()">Cari</button></div><div id="de"></div><section class="card ov" id="dt"></section>`);muatKD()}
+async function muatKD(){KD.q=v('dq');const r=await call('dataList',{jenis:KD.jenis,q:KD.q});KD.rows=r.rows;$('#de').innerHTML='';const ed=['Peserta','Kelas'].includes(KD.jenis);
+ $('#dt').innerHTML=`<div class="sub" style="padding:10px">${r.total} data${r.total>100?', tampil 100 pertama. Persempit dengan pencarian.':''}</div>`+TBL(['Data','Aksi'],r.rows.map((x,i)=>`<tr><td>${esc(x.label)}</td><td style="white-space:nowrap">${ed?`<button class="btn" onclick="editKD(${i})">Edit</button> `:''}<button class="btn" style="color:#b91c1c" onclick="hapusKD(${i})">Hapus</button></td></tr>`))}
+function editKD(i){const x=KD.rows[i];KD.id=x.id;const L={kelasId:'Kelas',bbTimbang:'BB timbang',bbMin:'BB minimal',bbMax:'BB maksimal'};
+ const pil=(k,o,val)=>`<select id="e_${k}" class="fld">${o.map(z=>`<option value="${esc(z[0])}" ${String(val)==z[0]?'selected':''}>${esc(z[1])}</option>`).join('')}</select>`;
+ $('#de').innerHTML=`<section class="card bx"><div class="fg">${Object.entries(x.f).map(([k,val])=>`<div><label class="lbl">${L[k]||k}</label>${k=='kelasId'?pil(k,[['','Tanpa kelas']].concat(D.perKelas.map(c=>[c.id,c.nama])),val):k=='status'?pil(k,[['TERDAFTAR','Terdaftar'],['LOLOS','Lolos timbang'],['SALAH_KELAS','Salah kelas']],val):`<input id="e_${k}" class="fld" value="${esc(val)}">`}</div>`).join('')}<button class="btn pr" onclick="simpanKD()">Simpan</button><button class="btn" onclick="$('#de').innerHTML=''">Batal</button></div></section>`;window.scrollTo(0,0)}
+async function simpanKD(){const data={};Object.keys(KD.rows.find(x=>x.id==KD.id).f).forEach(k=>data[k]=v('e_'+k));
+ try{await call('dataUbah',{jenis:KD.jenis,id:KD.id,data:data});await refD();toast('Data diperbarui.');muatKD()}catch(e){}}
+async function hapusKD(i){const x=KD.rows[i];if(!await tanya('Hapus permanen?\n'+x.label))return;
+ try{await call('dataHapus',{jenis:KD.jenis,id:x.id});await refD();toast('Data dihapus.');muatKD()}catch(e){}}
+
+/* ===== TAHAP 9: tempel di Index.html di atas  loginView();  (setelah blok tahap 8) ===== */
+muatL=async function(){const r=await call('liveData');if(!$('#lv'))return;
+ const sisi=(x,s,w)=>{const a=x[s];return`<div style="flex:1;background:${w};color:#fff;border-radius:10px;padding:14px;opacity:${x.menang&&x.menang!=s?.45:1}"><div style="font-size:20px;font-weight:700">${a?esc(a.nama):'-'}</div><div>${a?esc(a.kontingen):''}${x.menang==s?' · MENANG':''}</div>${a&&a.tahap?`<div style="margin-top:8px;background:#fff;color:#0f172a;border-radius:6px;padding:3px 8px;font-size:13px;font-weight:700;display:inline-block">${esc(a.tahap)}</div>`:''}</div>`};
+ const kartu=x=>`<div class="card bx"><b>Lapangan ${esc(x.court)}</b> <span class="sub">${x.jam?esc(x.jam)+' · ':''}${esc(x.kelas)} · ${rn(x.babak,x.total)}</span><div style="display:flex;gap:10px;margin-top:10px">${sisi(x,'merah','#1d4ed8')}${sisi(x,'biru','#c1121f')}</div></div>`;
+ const bagian=(t,L,kosong)=>`<h2 class="h" style="margin-top:18px">${t}</h2><div class="two" style="margin-top:10px">${(L||[]).map(kartu).join('')||`<div class="sub">${kosong}</div>`}</div>`;
+ $('#lv').innerHTML=bagian('Sedang berlangsung',r.jalan,'Belum ada partai berlangsung.')+bagian('Persiapan',r.antrian,'Belum ada atlet yang diperiksa.')+bagian('Hasil terbaru',r.hasil,'Belum ada hasil.')};
+
+/* ===== TAHAP 10: tempel di Index.html di atas  loginView();  (setelah blok tahap 9) ===== */
+const UKR={B1:[57,90],B2:[73,111],B3:[90,120],B4:[105,140],'CR80 (seperti KTP)':[54,86]};
+const NMEL={logo:'Logo',judul:'Judul',label:'Tulisan atlet',foto:'Foto',nama:'Nama',dojang:'Dojang',kelas:'Kelas',juara:'Penanda juara',qr:'Kode QR'};
+const el=(x,y,w,s,c)=>({x,y,w,s,c,on:true});
+const desainAwal=()=>({ukuran:'B2',l:73,t:111,judul:'',label:'ATLET',el:{logo:el(50,3,18,0,''),judul:el(50,14,92,12,'#111111'),label:el(50,24,60,14,'#c8102e'),foto:el(50,31,36,0,''),nama:el(50,65,92,14,'#111111'),dojang:el(50,71,92,10,'#333333'),kelas:el(50,75,92,9,'#333333'),juara:el(50,80,60,12,'#b45309'),qr:el(50,85,18,0,'')}});
+let DS,KT={},PST=[],SEL='nama';
+
+viewKartu=async function(){
+ frame(PRA('ID Card'),'Desain ID Card','Geser elemen di pratinjau dengan mouse atau jari, atur, lalu simpan.',
+ `<style>.kc{position:relative;overflow:hidden;background:#fff;border:1px solid #475569;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kc>div{position:absolute;transform:translateX(-50%);text-align:center;line-height:1.15;font-weight:700}.kc img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kc .qr2 img,.kc .qr2 canvas{width:100%!important;height:auto!important}#pv [data-el]{cursor:move;touch-action:none;outline:1px dashed #94a3b8}#ids{display:flex;flex-wrap:wrap;gap:4mm}</style>
+ <div class="two noprint"><section class="card bx"><div id="ds1"></div></section><section class="card bx" style="overflow:auto"><div id="pv"></div></section></div>
+ <div class="fg noprint"><div><label class="lbl">Dojang</label><select id="ik" class="fld" onchange="muatKartu(1)"><option value="">Semua</option>${D.kontingen.map(k=>`<option>${esc(k)}</option>`).join('')}</select></div><div><label class="lbl">Kelas</label><select id="il" class="fld" onchange="muatKartu(1)"><option value="">Semua</option>${D.perKelas.map(k=>`<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join('')}</select></div><button class="btn pr" onclick="window.print()">Cetak halaman ini</button></div><div id="ih" class="noprint"></div><div id="ids"></div>`);
+ if(!window.QRCode)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ muatKartu(1)};
+muatKartu=async function(pg){const r=await call('listPeserta',{kontingen:v('ik'),kelasId:v('il'),size:100,page:pg}),n=Math.max(1,Math.ceil(r.total/100));PST=r.rows;
+ KT=await call('kartuData',{ids:PST.map(x=>x.id)});const a=desainAwal(),s=KT.desain;DS=s?Object.assign(a,s,{el:Object.assign(a.el,s.el)}):a;
+ $('#ih').innerHTML=`${r.total} atlet · halaman ${pg} dari ${n} ${pg>1?`<button class="btn" onclick="muatKartu(${pg-1})">Sebelumnya</button>`:''} ${pg<n?`<button class="btn" onclick="muatKartu(${pg+1})">Berikutnya</button>`:''}`;
+ panel();gambarK()};
+
+function kartu(x,contoh){const j=KT.juara.find(z=>z.nama==x.nama&&z.kontingen==x.kontingen),f=KT.foto[x.id];
+ const isi={logo:KT.logo?`<img src="${KT.logo}" style="width:100%">`:(contoh?'LOGO':''),judul:esc(DS.judul||PUB.judul),label:esc(DS.label),nama:esc(x.nama),dojang:esc(x.kontingen),kelas:esc(x.kelas),
+  juara:j?'JUARA '+{emas:1,perak:2,perunggu:3}[j.medali]:(contoh?'JUARA 1':''),foto:`<div style="aspect-ratio:3/4;background:#e2e8f0;overflow:hidden;font-size:9pt">${f?`<img src="${f}" style="width:100%;height:100%;object-fit:cover">`:'FOTO'}</div>`,qr:`<div class="qr2" data-id="${esc(x.id)}" style="background:#fff;padding:3%"></div>`};
+ return`<div class="kc" style="width:${+DS.l}mm;height:${+DS.t}mm">${KT.bg?`<img class="bg" src="${KT.bg}">`:''}${Object.entries(DS.el).filter(([k,e])=>e.on&&isi[k]).map(([k,e])=>`<div data-el="${k}" style="left:${+e.x}%;top:${+e.y}%;width:${+e.w}%;font-size:${+e.s||10}pt;color:${esc(e.c||'#111111')}">${isi[k]}</div>`).join('')}</div>`}
+function pasangQR(root){root.querySelectorAll('.qr2').forEach(e=>new QRCode(e,{text:e.dataset.id,width:200,height:200}))}
+function gambarK(semua=true){const x=PST[0]||{id:'x0000000',nama:'Nama Atlet',kontingen:'Nama Dojang',kelas:'Kelas'};
+ $('#pv').innerHTML=kartu(x,true);pasangQR($('#pv'));if(semua){$('#ids').innerHTML=PST.map(y=>kartu(y)).join('');pasangQR($('#ids'))}
+ const c=$('#pv .kc');c.querySelectorAll('[data-el]').forEach(d=>d.onpointerdown=ev=>{ev.preventDefault();SEL=d.dataset.el;panel();const e=DS.el[SEL],R=c.getBoundingClientRect(),ox=ev.clientX,oy=ev.clientY,x0=e.x,y0=e.y,batas=n=>Math.round(Math.min(100,Math.max(0,n))*10)/10;
+  const gerak=m=>{e.x=batas(x0+(m.clientX-ox)/R.width*100);e.y=batas(y0+(m.clientY-oy)/R.height*100);d.style.left=e.x+'%';d.style.top=e.y+'%'};
+  const lepas=()=>{removeEventListener('pointermove',gerak);removeEventListener('pointerup',lepas);panel();gambarK()};addEventListener('pointermove',gerak);addEventListener('pointerup',lepas)})}
+
+function panel(){const e=DS.el[SEL],num=(l,val,fn)=>`<div><label class="lbl">${l}</label><input type="number" class="fld" style="width:90px" value="${val}" onchange="${fn};gambarK()"></div>`;
+ $('#ds1').innerHTML=`<div class="fg"><div><label class="lbl">Ukuran</label><select class="fld" onchange="ukuran(this.value)">${Object.keys(UKR).concat('Bebas').map(k=>`<option ${k==DS.ukuran?'selected':''}>${k}</option>`).join('')}</select></div>${num('Lebar mm',DS.l,"DS.l=+this.value;DS.ukuran='Bebas'")}${num('Tinggi mm',DS.t,"DS.t=+this.value;DS.ukuran='Bebas'")}</div>
+ <label class="lbl">Teks judul (kosong = judul kejuaraan)</label><input class="fld" value="${esc(DS.judul)}" onchange="DS.judul=this.value;gambarK()"><label class="lbl">Tulisan atlet</label><input class="fld" value="${esc(DS.label)}" onchange="DS.label=this.value;gambarK()">
+ <label class="lbl">Elemen</label><select class="fld" onchange="SEL=this.value;panel()">${Object.keys(NMEL).map(k=>`<option value="${k}" ${k==SEL?'selected':''}>${NMEL[k]}</option>`).join('')}</select>
+ <label class="cb"><input type="checkbox" ${e.on?'checked':''} onchange="DS.el[SEL].on=this.checked;gambarK()"> Tampilkan</label><div class="fg">${num('Posisi X %',e.x,'DS.el[SEL].x=+this.value')}${num('Posisi Y %',e.y,'DS.el[SEL].y=+this.value')}${num('Lebar %',e.w,'DS.el[SEL].w=+this.value')}${num('Huruf pt',e.s,'DS.el[SEL].s=+this.value')}<div><label class="lbl">Warna</label><input type="color" value="${e.c||'#111111'}" onchange="DS.el[SEL].c=this.value;gambarK()"></div></div>
+ <label class="lbl">Gambar latar</label><input type="file" accept="image/*" onchange="unggah(this,'idBg')"> <button class="btn" onclick="hapusG('idBg')">Hapus latar</button><label class="lbl">Logo</label><input type="file" accept="image/*" onchange="unggah(this,'idLogo')"> <button class="btn" onclick="hapusG('idLogo')">Hapus logo</button>
+ <label class="lbl">Foto atlet (nama berkas = nama atlet)</label><input type="file" accept="image/*" multiple onchange="unggahFoto(this)">
+ <div style="margin-top:12px"><button class="btn gr" onclick="simpanK()">Simpan desain</button> <button class="btn" onclick="DS=desainAwal();panel();gambarK()">Desain awal</button></div>`}
+function ukuran(k){DS.ukuran=k;if(UKR[k])[DS.l,DS.t]=UKR[k];panel();gambarK()}
+
+function kecilkan(file,maks,png){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{let m=maks,q=.85,d;
+  do{const k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext('2d');
+   if(!png){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(img,0,0,c.width,c.height);d=png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',q);m*=.85;q=Math.max(.5,q-.05)}while(d.length>45000&&m>60);
+  URL.revokeObjectURL(img.src);ok(d)};img.onerror=no;img.src=URL.createObjectURL(file)})}
+async function unggah(inp,k){if(!inp.files[0])return;const d=await kecilkan(inp.files[0],k=='idBg'?1000:300,k=='idLogo');
+ try{await call('kartuSimpan',{[k]:d});KT[k=='idBg'?'bg':'logo']=d;gambarK()}catch(e){}}
+async function hapusG(k){try{await call('kartuSimpan',{[k]:''});KT[k=='idBg'?'bg':'logo']='';gambarK()}catch(e){}}
+async function unggahFoto(inp){let ok=0;const gagal=[];for(const f of inp.files){const nm=f.name.replace(/\.[^.]+$/,'').trim().toLowerCase(),c=PST.filter(x=>String(x.nama).trim().toLowerCase()==nm);
+  if(c.length!=1){gagal.push(f.name);continue}try{const d=await kecilkan(f,400);await call('fotoSimpan',{id:c[0].id,data:d});KT.foto[c[0].id]=d;ok++}catch(e){gagal.push(f.name)}}
+ gambarK();toast(ok+' foto tersimpan'+(gagal.length?'. Gagal: '+gagal.join(', '):''),gagal.length>0);inp.value=''}
+async function simpanK(){try{await call('kartuSimpan',{desain:DS});toast('Desain disimpan.')}catch(e){}}
+
+/* ===== TAHAP 11: tempel di Index.html di atas  loginView();  (setelah blok tahap 10) ===== */
+const FT={};
+async function ambilFoto(ids){let perlu=ids.filter(i=>i&&!(i in FT));
+ while(perlu.length){let r;try{r=await call('fotoAmbil',{ids:perlu})}catch(e){return}
+  Object.assign(FT,r.foto);r.gagal.forEach(i=>FT[i]='');if(r.sisa.length==perlu.length)return;perlu=r.sisa}}
+
+/* ID Card */
+const kartuLama=muatKartu;
+muatKartu=async function(pg){await kartuLama(pg);const ids=PST.map(x=>x.id);await ambilFoto(ids);
+ if(!$('#pv')||PST.map(x=>x.id).join()!=ids.join())return;ids.forEach(i=>{if(FT[i])KT.foto[i]=FT[i]});gambarK()};
+
+/* Live Partai dengan foto */
+let LR=null;
+function gambarL(){const r=LR;if(!r||!$('#lv'))return;
+ const sisi=(x,s,w)=>{const a=x[s],f=a&&FT[a.id];return`<div style="flex:1;background:${w};color:#fff;border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;opacity:${x.menang&&x.menang!=s?.45:1}">
+  <div style="width:72px;height:96px;flex:none;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.25)">${f?`<img src="${f}" alt="" style="width:100%;height:100%;object-fit:cover">`:''}</div>
+  <div style="min-width:0"><div style="font-size:19px;font-weight:700">${a?esc(a.nama):'-'}</div><div>${a?esc(a.kontingen):''}${x.menang==s?' · MENANG':''}</div>${a&&a.tahap?`<div style="margin-top:6px;background:#fff;color:#0f172a;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;display:inline-block">${esc(a.tahap)}</div>`:''}</div></div>`};
+ const kartuP=x=>`<div class="card bx"><b>Lapangan ${esc(x.court)}</b> <span class="sub">${x.jam?esc(x.jam)+' · ':''}${esc(x.kelas)} · ${rn(x.babak,x.total)}</span><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">${sisi(x,'merah','#1d4ed8')}${sisi(x,'biru','#c1121f')}</div></div>`;
+ const bagian=(t,L,kosong)=>`<h2 class="h" style="margin-top:18px">${t}</h2><div class="two" style="margin-top:10px">${(L||[]).map(kartuP).join('')||`<div class="sub">${kosong}</div>`}</div>`;
+ $('#lv').innerHTML=bagian('Sedang berlangsung',r.jalan,'Belum ada partai berlangsung.')+bagian('Persiapan',r.antrian,'Belum ada atlet yang diperiksa.')+bagian('Hasil terbaru',r.hasil,'Belum ada hasil.')}
+muatL=async function(){LR=await call('liveData');gambarL();
+ await ambilFoto([LR.jalan,LR.antrian,LR.hasil].flatMap(L=>(L||[]).flatMap(m=>[m.merah&&m.merah.id,m.biru&&m.biru.id])));gambarL()};
+
+/* ===== TAHAP 12: tempel di Index.html di atas  loginView();  (setelah blok tahap 11) ===== */
+/* Hapus pintasan Kelola Kelas di Pengaturan */
+{const i=SEC.findIndex(x=>x[0]=='kelas');if(i>=0)SEC.splice(i,1)}
+
+/* Jeda istirahat di Jadwal */
+const jdw0=viewJadwal; viewJadwal=()=>{jdw0();$('#jd').parentElement.insertAdjacentHTML('afterend','<div><label class="lbl">Jeda istirahat (menit)</label><input id="jj" type="number" class="fld" value="10"></div>')};
+susunJ=async function(){if(!await tanya('Susun ulang jadwal hari ini?'))return;try{const n=await call('jadwalSusun',{hari:v('jh'),lapangan:v('jl'),mulai:v('jm'),menit:v('jd'),jeda:v('jj')});toast(n+' partai dijadwalkan.');muatJ()}catch(e){}};
+
+/* Skor di Kontrol Partai */
+const aksiS=aksiP; aksiP=async function(id,aksi,w){if(aksi=='batal')return aksiS(id,aksi,w);
+ const x=KP.find(y=>y.id==id),p={id:id,aksi:aksi};
+ if(x.tunggu){if(!await tanya('Atlet masih istirahat: kurang '+x.tunggu+' partai. Tetap lanjutkan?'))return;p.paksa=true}
+ if(aksi=='mulai'){const c=x.court||await isian('Lapangan (mis. A):','A');if(!c)return;p.court=c;return kirimP(p)}
+ $('#hs')&&$('#hs').remove();const a=x.merah.id==w?x.merah:x.biru;
+ $('#kp').insertAdjacentHTML('beforebegin',`<section class="card bx" id="hs"><b>Pemenang: ${esc(a.nama)}</b> <span class="sub">Skor ditulis Biru - Merah</span><div class="fg">${[1,2,3].map(n=>`<div><label class="lbl">Ronde ${n}</label><div style="display:flex;gap:6px"><input id="sm${n}" type="number" min="0" class="fld" style="width:70px" aria-label="Biru"><input id="sb${n}" type="number" min="0" class="fld" style="width:70px" aria-label="Merah"></div></div>`).join('')}<div><label class="lbl">Cara menang</label><select id="sc" class="fld">${['Menang angka','Selisih angka','RSC','WO / mundur','Diskualifikasi'].map(c=>`<option>${c}</option>`).join('')}</select></div><button class="btn pr" id="sk">Simpan hasil</button><button class="btn" onclick="$('#hs').remove()">Batal</button></div></section>`);
+ $('#sk').onclick=async()=>{const R=[1,2,3].map(n=>[v('sm'+n),v('sb'+n)]).filter(r=>r[0]!==''&&r[1]!=='');
+  const m=R.filter(r=>+r[0]>+r[1]).length,b=R.filter(r=>+r[1]>+r[0]).length;
+  if(v('sc')=='Menang angka'&&m!=b&&(m>b)!=(x.merah.id==w)&&!await tanya('Jumlah ronde yang dimenangkan tidak sesuai dengan pemenang. Tetap simpan?'))return;
+  kirimP(Object.assign(p,{pemenang:w,cara:v('sc'),skor:R.map(r=>r.join('-')).join(', ')}))};
+ $('#hs').scrollIntoView()};
+async function kirimP(p){try{await call('aturPartai',p);$('#hs')&&$('#hs').remove();KP=await call('kontrolList');tabKP();refD()}catch(e){}}
+const tabS=tabKP; tabKP=function(){tabS();KP.filter(x=>x.status=='SELESAI').forEach(x=>{const b=$('#kp').querySelector(`button[onclick*="'${x.id}'"]`);
+ if(b)b.insertAdjacentHTML('beforebegin',`<div><b>${esc(x.skor||'-')}</b><div class="sub">${esc(x.cara)}</div></div>`)})};
+
+/* Skor di Rekap Pertandingan */
+vHasil=async function(){const L=(await call('kontrolList')).filter(x=>x.status=='SELESAI');
+ HLM('Rekap Pertandingan',`${CETAK}<section class="card ov">${TBL(['Hari','Lapangan','Kelas','Babak','Biru','Merah','Skor (B-M)','Cara','Pemenang'],L.map(x=>`<tr><td>${x.hari||'-'}</td><td>${esc(x.court||'-')}</td><td>${esc(x.kelas)}</td><td>${rn(x.ronde,x.total)}</td><td>${esc((x.merah||{}).nama)}</td><td>${esc((x.biru||{}).nama)}</td><td>${esc(x.skor||'-')}</td><td>${esc(x.cara)}</td><td><b>${esc(((x.merah&&x.menang==x.merah.id?x.merah:x.biru)||{}).nama)}</b></td></tr>`))}</section>`)};
+
+/* ===== TAHAP 13: tempel di Index.html di atas  loginView();  (setelah blok tahap 12) ===== */
+const jdw1=viewJadwal; viewJadwal=async()=>{jdw1();const f=(l,id,val,t='number')=>`<div><label class="lbl">${l}</label><input id="${id}" type="${t}" class="fld" value="${esc(val)}"></div>`;
+ $('#jj').parentElement.remove();let c;try{c=await call('jedaAmbil')}catch(e){return}if(!$('#jd'))return;
+ $('#jd').parentElement.insertAdjacentHTML('afterend',`<div><label class="lbl">Cara jeda</label><select id="jx" class="fld"><option value="tipe">Pemula / Prestasi</option><option value="peserta" ${c.mode=='peserta'?'selected':''}>Jumlah peserta</option></select></div>${f('Jeda Pemula (partai)','j1',c.pemula)}${f('Jeda Prestasi (partai)','j2',c.prestasi)}${f('Peserta:jeda','j3',c.aturan,'text')}`)};
+susunJ=async function(){if(!$('#jx'))return toast('Tunggu isian jeda selesai dimuat.',1);if(!await tanya('Susun ulang jadwal hari ini?'))return;
+ try{const r=await call('jadwalSusun',{hari:v('jh'),lapangan:v('jl'),mulai:v('jm'),menit:v('jd'),mode:v('jx'),pemula:v('j1'),prestasi:v('j2'),aturan:v('j3')});
+  toast(r.partai+' partai dijadwalkan.'+(r.kosong?' Ada '+r.kosong+' slot lapangan menunggu agar jeda terpenuhi.':''));muatJ()}catch(e){}};
+
+
+/* ===== TAHAP 14: tempel di Index.html di atas  loginView();  (setelah blok tahap 13) ===== */
+const jdw2=viewJadwal; viewJadwal=()=>{jdw2();
+ $('#jt').insertAdjacentHTML('beforebegin',`<section class="card bx noprint"><b>Reset uji coba</b><div class="fg"><div><label class="lbl">Yang direset</label><select id="rs" class="fld"><option value="hasil">Hasil partai saja (jadwal tetap)</option><option value="jadwal">Hasil dan jadwal</option><option value="semua">Semua data hari pertandingan</option></select></div><div><label class="lbl">Hari</label><select id="rh2" class="fld"><option value="">Semua hari</option>${opsiHari()}</select></div><div><label class="lbl">Password Anda</label><input id="rp" type="password" class="fld" autocomplete="new-password"></div><button class="btn" style="color:#b91c1c" onclick="resetU()">Reset</button></div></section>`)};
+async function resetU(){if(!v('rp'))return toast('Isi password.',1);if(!await tanya('Reset tidak bisa dibatalkan. Lanjutkan?'))return;
+ try{const n=await call('resetUji',{tingkat:v('rs'),hari:v('rh2'),password:v('rp')});$('#rp').value='';await refD();toast(n+' partai direset.');muatJ()}catch(e){}}
+
+/* ===== TAHAP 15: tempel di Index.html di atas  loginView();  (setelah blok tahap 14) ===== */
+const svgN=svgBagan; svgBagan=(d,edit,off)=>{const L=d.partai.filter(x=>!x.bye);let i=0;
+ return svgN(d,edit,off).replace(/>P\d+<\/text>/g,()=>{const x=L[i++];return'>'+(x&&x.urutan?`Lap. ${esc(x.court)} · Partai ${x.urutan} · ${esc(x.jam)}`:'Belum dijadwalkan')+'</text>'})};
+
+const jdw3=viewJadwal; viewJadwal=()=>{jdw3();
+ $('#jt').insertAdjacentHTML('beforebegin',`<section class="card bx noprint"><label class="lbl" for="ji">Istirahat panitia dan wasit (pisahkan dengan koma)</label><input id="ji" class="fld" value="12:00-13:00" placeholder="12:00-13:00, 15:30-15:45"></section><section class="card bx" id="je"></section>`)};
+const muatJ0=muatJ; let jiHari='';
+muatJ=async function(){await muatJ0();const h=v('jh'),r=await call('jadwalEstimasi',{hari:h});if(!$('#je')||v('jh')!=h)return;
+ const w=r.waktu;if(w&&jiHari!=h){$('#ji').value=w.istirahat;$('#jm').value=w.mulai;$('#jd').value=w.menit}jiHari=h;
+ const akhir=r.lapangan.map(x=>x.selesai).sort().pop();
+ $('#je').innerHTML=`<b>Estimasi Hari ${esc(h)}</b>`+(r.lapangan.length?`<div>Perkiraan partai terakhir selesai pukul <b>${akhir}</b>.${w&&w.istirahat?' Sudah termasuk istirahat '+esc(w.istirahat)+'.':''}</div>`+TBL(['Lapangan','Jumlah partai','Mulai','Selesai'],r.lapangan.map(x=>`<tr><td>${esc(x.court)}</td><td>${x.partai}</td><td>${x.mulai}</td><td>${x.selesai}</td></tr>`)):'<div class="sub">Susun jadwal untuk melihat estimasi.</div>')};
+susunJ=async function(){if(!$('#jx'))return toast('Tunggu isian jeda selesai dimuat.',1);if(!await tanya('Susun ulang jadwal hari ini?'))return;
+ try{const r=await call('jadwalSusun',{hari:v('jh'),lapangan:v('jl'),mulai:v('jm'),menit:v('jd'),mode:v('jx'),pemula:v('j1'),prestasi:v('j2'),aturan:v('j3'),istirahat:v('ji')});
+  toast(r.partai+' partai dijadwalkan.'+(r.kosong?' Ada '+r.kosong+' slot lapangan menunggu agar jeda terpenuhi.':''));muatJ()}catch(e){}};
+
+/* ===== Dialog pengganti confirm/prompt bawaan browser ===== */
+document.head.insertAdjacentHTML('beforeend',`<style>.dlg{position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:16px}.dlg>div{background:#fff;color:#0f172a;border-radius:16px;max-width:420px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;animation:dlg .18s ease-out}.dlg .ik{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}.dlg p{white-space:pre-wrap;margin:8px 0 18px;line-height:1.5}.dlg .tb2{display:flex;gap:10px}.dlg button{flex:1;height:44px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font:600 15px inherit;cursor:pointer}@keyframes dlg{from{transform:scale(.92);opacity:0}}@media print{.dlg{display:none}}.kop,.ttd2{display:none}@media print{.kop,.ttd2{display:block}}</style>`);
+function dialog(pesan,isi){return new Promise(selesai=>{
+ const bahaya=/hapus|reset|batalkan/i.test(pesan),w=bahaya?['#b91c1c','#fee2e2','!','Ya, lanjutkan']:['#1d4ed8','#dbeafe','?','Ya'],o=document.createElement('div'),fokus=document.activeElement;
+ o.className='dlg';o.innerHTML=`<div role="alertdialog" aria-modal="true"><div class="ik" style="background:${w[1]};color:${w[0]}">${w[2]}</div><b style="font-size:18px">${isi===undefined?'Konfirmasi':'Isi data'}</b><p>${esc(pesan)}</p>${isi===undefined?'':`<input class="fld" style="margin-bottom:16px" value="${esc(isi)}">`}<div class="tb2"><button type="button">Batal</button><button type="button" style="background:${w[0]};border-color:${w[0]};color:#fff">${isi===undefined?w[3]:'Simpan'}</button></div></div>`;
+ document.body.appendChild(o);const [tidak,ya]=o.querySelectorAll('button'),inp=o.querySelector('input');
+ const tutup=ok=>{o.remove();fokus&&fokus.focus&&fokus.focus();selesai(isi===undefined?ok:(ok?inp.value:null))};
+ ya.onclick=()=>tutup(true);tidak.onclick=()=>tutup(false);o.onclick=e=>{if(e.target==o)tutup(false)};
+ o.onkeydown=e=>{if(e.key=='Escape')tutup(false);if(e.key=='Enter'&&inp){e.preventDefault();tutup(true)}};(inp||(bahaya?tidak:ya)).focus()})}
+const tanya=p=>dialog(p),isian=(p,d)=>dialog(p,d||'');
+
+/* ===== Pengaturan cetak ===== */
+const KERTAS={A4:[210,297],F4:[210,330],Letter:[216,279],Legal:[216,356],A5:[148,210],A3:[297,420]};
+const DOK={laporan:['Daftar dan rekap','A4','portrait',12,1],bagan:['Bagan','A4','landscape',8,1],surat:['Surat dan SK','A4','portrait',15,1],sertifikat:['Sertifikat','A4','landscape',0,0],idcard:['ID Card','A4','portrait',8,0]};
+let CT=null,ctMuat=false;
+const cetakAwal=()=>({kop1:'',kop2:'',kop3:'',logo:true,kaki:'',halaman:true,tanggal:true,ttdNama:'',ttdJabatan:'',dok:Object.fromEntries(Object.entries(DOK).map(([k,d])=>[k,{kertas:d[1],arah:d[2],margin:d[3],kop:!!d[4]}]))});
+function gabungCT(s){const a=cetakAwal();return Object.assign(a,s,{dok:Object.assign(a.dok,(s||{}).dok)})}
+const frameC=frame; frame=function(){frameC.apply(this,arguments);if(S&&!CT&&!ctMuat){ctMuat=true;call('cetakAmbil').then(s=>CT=gabungCT(s)).catch(()=>{}).finally(()=>ctMuat=false)}};
+
+function bersihCetak(){document.querySelectorAll('.kop,.ttd2,#ctCss').forEach(e=>e.remove())}
+window.addEventListener('beforeprint',()=>{bersihCetak();const c=CT||cetakAwal(),m=$('main');if(!m)return;
+ const jenis=$('.srt')?'sertifikat':$('.kc')&&$('#ids')?'idcard':($('.srp')||$('.skd'))?'surat':($('#bv'))?'bagan':'laporan',d=c.dok[jenis];
+ let [w,h]=KERTAS[d.kertas]||KERTAS.A4;if(d.arah=='landscape')[w,h]=[h,w];const mg=Math.min(30,Math.max(0,+d.margin||0));
+ const q=s=>'"'+String(s).replace(/[\\"<>\n\r]/g,' ')+'"',kaki=[c.kaki,c.tanggal?new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):''].filter(Boolean).join(' · ');
+ const bawah=jenis!='sertifikat'&&jenis!='idcard'&&mg>=8?`@bottom-left{content:${q(kaki)};font-size:9pt}${c.halaman?'@bottom-right{content:"Halaman " counter(page) " dari " counter(pages);font-size:9pt}':''}`:'';
+ document.body.insertAdjacentHTML('beforeend',`<style id="ctCss">@media print{@page{size:${w}mm ${h}mm;margin:${mg}mm;${bawah}}.wrap,.pg{max-width:none;padding:0;margin:0}.srt{width:${w-2*mg}mm!important;height:${h-2*mg-1}mm!important;box-sizing:border-box}.kop{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>`);
+ if(d.kop){const logo=c.logo&&PUB.logo&&PUB.logo.d?`<img src="${PUB.logo.d}" alt="" style="max-height:18mm;max-width:40mm">`:'';
+  m.insertAdjacentHTML('afterbegin',`<div class="kop" style="border-bottom:3px double #000;padding-bottom:2mm;margin-bottom:4mm;text-align:center">${logo}<div style="font-size:15pt;font-weight:700">${esc(c.kop1||PUB.judul)}</div><div style="font-size:11pt">${esc(c.kop2||PUB.subjudul||'')}</div><div style="font-size:9pt">${esc(c.kop3)}</div></div>`)}
+ if(jenis=='laporan'&&c.ttdNama)m.insertAdjacentHTML('beforeend',`<div class="ttd2" style="margin:8mm 0 0 60%;text-align:center;break-inside:avoid">${esc(c.ttdJabatan)}<div style="height:20mm"></div><b>${esc(c.ttdNama)}</b></div>`)});
+window.addEventListener('afterprint',bersihCetak);
+
+async function secCetak(){try{CT=gabungCT(await call('cetakAmbil'))}catch(e){return}if(!$('#sc'))return;
+ const t=(id,l,ph='')=>`<div><label class="lbl" for="c_${id}">${l}</label><input id="c_${id}" class="fld" value="${esc(CT[id])}" placeholder="${esc(ph)}"></div>`,cb=(id,l)=>`<label class="cb"><input type="checkbox" id="c_${id}" ${CT[id]?'checked':''}> ${l}</label>`;
+ const sel=(k,f,o)=>`<select class="fld" id="d_${k}_${f}">${o.map(x=>`<option value="${x[0]}" ${CT.dok[k][f]==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`;
+ $('#sc').innerHTML=`<section class="card sec"><h2 class="h">Kepala surat (header)</h2>${t('kop1','Baris 1',PUB.judul)}${t('kop2','Baris 2',PUB.subjudul)}${t('kop3','Baris 3 (alamat atau kontak)')}${cb('logo','Tampilkan logo kejuaraan')}
+ <h2 class="h">Kaki halaman (footer)</h2>${t('kaki','Teks footer','Panitia Kejuaraan')}${cb('halaman','Nomor halaman')}${cb('tanggal','Tanggal cetak')}
+ <h2 class="h">Tanda tangan pada daftar dan rekap</h2>${t('ttdJabatan','Jabatan','Ketua Panitia')}${t('ttdNama','Nama (kosongkan jika tidak perlu)')}
+ <h2 class="h">Kertas per jenis dokumen</h2><div class="ov"><table class="tb"><thead><tr><th>Dokumen</th><th>Kertas</th><th>Arah</th><th>Margin (mm)</th><th>Header</th></tr></thead><tbody>${Object.entries(DOK).map(([k,d])=>`<tr><td>${d[0]}</td><td>${sel(k,'kertas',Object.keys(KERTAS).map(x=>[x,x]))}</td><td>${sel(k,'arah',[['portrait','Tegak'],['landscape','Mendatar']])}</td><td><input type="number" class="fld" style="width:80px" id="d_${k}_margin" value="${CT.dok[k].margin}"></td><td><input type="checkbox" id="d_${k}_kop" ${CT.dok[k].kop?'checked':''} aria-label="Header ${d[0]}"></td></tr>`).join('')}</tbody></table></div>
+ <div class="help">Footer tampil jika margin minimal 8 mm. Sertifikat dan ID card tanpa footer.</div><button class="btn gr" onclick="simpanCT()">Simpan pengaturan cetak</button></section>`}
+async function simpanCT(){['kop1','kop2','kop3','kaki','ttdNama','ttdJabatan'].forEach(k=>CT[k]=v('c_'+k));['logo','halaman','tanggal'].forEach(k=>CT[k]=$('#c_'+k).checked);
+ Object.keys(DOK).forEach(k=>CT.dok[k]={kertas:v(`d_${k}_kertas`),arah:v(`d_${k}_arah`),margin:+v(`d_${k}_margin`),kop:$(`#d_${k}_kop`).checked});
+ try{await call('cetakSimpan',{cetak:CT});toast('Pengaturan cetak disimpan.')}catch(e){}}
+SEC.push(['cetak','Pengaturan cetak']);
+
+/* ===== Syarat mulai dan pantauan inspeksi ===== */
+const noP=x=>x&&x.urutan?`Lap. ${esc(x.court)} · Partai ${x.urutan}${x.jam?' · '+esc(x.jam):''}`:'Belum dijadwalkan';
+const tabSyarat=tabKP; tabKP=function(){tabSyarat();KP.filter(x=>x.kurang&&x.kurang.length).forEach(x=>{const b=$('#kp').querySelector(`button[onclick*="'${x.id}','mulai'"]`);
+ if(!b)return;b.disabled=true;b.style.opacity=.4;b.parentElement.insertAdjacentHTML('beforeend',`<div class="sub" style="white-space:normal;color:#b91c1c;max-width:260px">${x.kurang.map(esc).join('<br>')}</div>`)})};
+
+let DI=[],DIf='LULUS';
+const vInsp=viewInspeksi; viewInspeksi=()=>{vInsp();
+ $('#ik2').closest('section').insertAdjacentHTML('afterend',`<section class="card bx"><b>Pantauan inspeksi</b><div class="fg"><div><label class="lbl">Hari</label><select id="ih2" class="fld" onchange="muatDI()"><option value="">Semua</option>${opsiHari()}</select></div><div><label class="lbl">Cari nama atau dojang</label><input id="iq" class="fld" oninput="tabDI()"></div><button class="btn" onclick="muatDI()">Muat ulang</button></div><div id="ifl" class="chips"></div><div class="ov" id="idt"></div></section>`);muatDI()};
+async function muatDI(){let r;try{r=await call('inspeksiDaftar',{hari:v('ih2')})}catch(e){return}DI=r;tabDI()}
+function tabDI(){if(!$('#idt'))return;const q=v('iq').toLowerCase();
+ $('#ifl').innerHTML=[['LULUS','Lulus'],['TUNDA','Tertunda'],['BELUM','Belum diperiksa']].map(f=>`<button class="chip" style="${DIf==f[0]?'border:2px solid #1d4ed8;font-weight:700':''}" onclick="DIf='${f[0]}';tabDI()">${f[1]} (${DI.filter(x=>x.status==f[0]).length})</button>`).join('');
+ const L=DI.filter(x=>q?(x.nama+' '+x.kontingen).toLowerCase().includes(q):x.status==DIf);
+ $('#idt').innerHTML=TBL(['Partai','Atlet','Kelas','Sudut','Inspeksi'],L.map(x=>`<tr><td><b>${noP(x)}</b></td><td>${esc(x.nama)}<div class="sub">${esc(x.kontingen)}</div></td><td>${esc(x.kelas)}</td><td>${x.sudut}</td><td><span class="tag ${x.status=='LULUS'?'ok':x.status=='TUNDA'?'er':'wn'}">${x.status=='BELUM'?'Belum diperiksa':x.status=='TUNDA'?'Tertunda':'Lulus'}</span>${x.masuk?' <span class="tag ok">Sudah masuk</span>':''}<div class="sub">${esc(x.status=='TUNDA'?'Kurang: '+x.catatan:x.waktu)}</div></td></tr>`))}
+const pilihSyarat=pilihD; pilihD=async function(id){await pilihSyarat(id);
+ if(HAL=='inspeksi'&&DA&&DA.id==id&&$('#ik2 h2'))$('#ik2 h2').insertAdjacentHTML('afterend',`<div class="ban ok" style="margin:8px 0"><b>${noP(DA.partai)}</b>${DA.partai?' · Sudut '+DA.partai.sudut:' · tidak ada partai menunggu'}</div>`)};
+const simpanSyarat=simpanI; simpanI=async function(){await simpanSyarat();muatDI()};
+
+/* ===== Aturan urutan partai ===== */
+const URUT=[['tahap','Urutan babak',[['campur','Per ronde (biasa)'],['bertahap','Semua penyisihan, lalu semifinal, lalu final'],['final','Semua final di akhir']]],
+ ['tipe','Prestasi dan Pemula',[['campur','Campur'],['prestasi','Prestasi dulu'],['pemula','Pemula dulu']]],['utama','Jika keduanya dipakai, dahulukan',[['tipe','Selesaikan satu tipe sampai final'],['tahap','Selesaikan satu babak untuk semua tipe']]],
+ ['usia','Kelompok usia',[['campur','Campur'],['muda','Usia muda dulu'],['tua','Usia tua dulu']]],['gender','Jenis kelamin',[['campur','Campur'],['putri','Putri dulu'],['putra','Putra dulu']]]];
+async function secUrutan(){let a;try{a=await call('urutanAmbil')}catch(e){return}if(!$('#sc'))return;
+ $('#sc').innerHTML=`<section class="card sec"><h2 class="h">Aturan urutan partai</h2><div class="sub">Dipakai saat menekan Susun jadwal. Berlaku di tiap lapangan.</div>${URUT.map(([k,l,o])=>`<div><label class="lbl" for="u_${k}">${l}</label><select id="u_${k}" class="fld">${o.map(x=>`<option value="${x[0]}" ${a[k]==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>`).join('')}
+ <label class="cb"><input type="checkbox" id="u_isi" ${a.isi?'checked':''}> Saat menunggu jeda atlet, boleh isi dengan partai kelompok berikutnya</label><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gr" onclick="simpanU()">Simpan aturan</button><button class="btn" onclick="go('jadwal')">Ke menu Jadwal</button></div></section>`}
+async function simpanU(){const p={isi:$('#u_isi').checked};URUT.forEach(u=>p[u[0]]=v('u_'+u[0]));try{await call('urutanSimpan',p);toast('Aturan disimpan. Susun ulang jadwal agar berlaku.')}catch(e){}}
+SEC.push(['urutan','Aturan urutan partai']);
+const frameU=frame; frame=function(c,t){frameU.apply(this,arguments);if((S.role=='admin'||S.role=='superadmin')&&/bagan|jadwal/i.test(t))$('main .ttl').insertAdjacentHTML('beforeend',`<button class="btn" style="margin-top:8px" onclick="go('pengaturan','urutan')">Aturan urutan partai</button>`)};
+
+/* ===== Cek Masuk: antrian otomatis dan daftar sudah masuk ===== */
+let CS=[],CM=[],CT2='siap';
+const vMasuk=viewMasuk; viewMasuk=()=>{vMasuk();
+ $('#mk2').closest('section').insertAdjacentHTML('afterend',`<section class="card bx"><div class="fg"><div><label class="lbl">Hari</label><select id="ch" class="fld" onchange="muatCM()"><option value="">Semua</option>${opsiHari()}</select></div><div><label class="lbl">Cari nama atau dojang</label><input id="cq" class="fld" oninput="tabCM()"></div></div><div id="cf" class="chips"></div><div class="ov" id="cl"></div></section>`);
+ muatCM();clearInterval(LT);LT=setInterval(()=>{if(!S||HAL!='cekmasuk'||!$('#cl'))return clearInterval(LT);muatCM()},10000)};
+async function muatCM(){if(!$('#cl'))return;const hari=v('ch');let a,b;try{a=await call('inspeksiDaftar',{hari:hari});b=await call('masukDaftar',{hari:hari})}catch(e){return}
+ if(!$('#cl')||v('ch')!=hari)return;CS=a.filter(x=>x.status=='LULUS'&&!x.masuk);CM=b;tabCM()}
+function tabCM(){if(!$('#cl'))return;const q=v('cq').toLowerCase(),f=L=>L.filter(x=>(x.nama+' '+x.kontingen).toLowerCase().includes(q));
+ $('#cf').innerHTML=[['siap','Siap diberi izin',CS.length],['masuk','Sudah masuk',CM.length]].map(t=>`<button class="chip" style="${CT2==t[0]?'border:2px solid #1d4ed8;font-weight:700':''}" onclick="CT2='${t[0]}';tabCM()">${t[1]} (${t[2]})</button>`).join('');
+ const atl=x=>`<td><b>${noP(x)}</b></td><td>${esc(x.nama)}<div class="sub">${esc(x.kontingen)}</div></td><td>${esc(x.kelas)}</td><td><b style="color:${x.sudut=='Biru'?'#1d4ed8':'#b91c1c'}">${x.sudut}</b></td>`;
+ $('#cl').innerHTML=CT2=='siap'?TBL(['Partai','Atlet','Kelas','Sudut','Tindakan'],f(CS).map(x=>`<tr>${atl(x)}<td>${x.ruang=='HADIR'?`<button class="btn gr" onclick="masukC('${x.atletId}')">Izinkan masuk</button>`:`<span class="tag ${x.ruang=='TIDAK_HADIR'?'er':'wn'}">${x.ruang=='TIDAK_HADIR'?'Absen':'Belum di ruang tunggu'}</span> <button class="btn" onclick="hadirC('${x.atletId}')">Tandai hadir</button>`}</td></tr>`))
+ :TBL(['Partai','Atlet','Kelas','Sudut','Masuk pukul'],f(CM).map(x=>`<tr>${atl(x)}<td>${esc(x.waktu)}<div class="sub">oleh ${esc(x.oleh)}${x.status=='SELESAI'?' · partai selesai':x.status=='BERLANGSUNG'?' · sedang bertanding':''}</div></td></tr>`))}
+async function masukC(id){try{await call('masukIzin',{id:id});toast('Diizinkan masuk.');muatCM()}catch(e){}}
+async function hadirC(id){if(!await tanya('Atlet sudah berada di ruang tunggu?'))return;try{await call('hadirSimpan',{id:id,status:'HADIR'});muatCM()}catch(e){}}
+const izinDasar=izinM; izinM=async id=>{await izinDasar(id);muatCM()};
+
+/* ===== Reset Random Weigh-In ===== */
+const muatWD=muatW; muatW=async function(){await muatWD();if(!$('#wl'))return;
+ $('#wl').querySelectorAll('input[id^="w"]').forEach(i=>i.parentElement.insertAdjacentHTML('beforeend',` <button class="btn" style="color:#b91c1c" onclick="resetW('${i.id.slice(1)}')">Reset hasil</button>`));
+ $('#wl').insertAdjacentHTML('afterbegin','<div class="noprint" style="padding:10px"><span class="sub">Salah ketik? Isi ulang beratnya lalu Simpan.</span> <button class="btn" style="color:#b91c1c" onclick="resetDaftarW()">Reset daftar hari ini</button></div>')};
+async function resetW(id){if(!await tanya('Reset hasil timbang atlet ini?'))return;try{await call('acakReset',{id:id});toast('Hasil dikosongkan.');muatW()}catch(e){}}
+async function resetDaftarW(){if(!await tanya('Hapus seluruh daftar acak hari ini beserta hasilnya?'))return;try{await call('acakReset',{hari:v('wh')});toast('Daftar direset.');muatW()}catch(e){}}
+
+/* ===== Ceklis edit dan hapus massal ===== */
+const muatKDD=muatKD; muatKD=async function(){await muatKDD();const t=$('#dt table');if(!t||!KD.rows.length)return;
+ t.querySelector('thead tr').insertAdjacentHTML('afterbegin','<th style="width:40px"><input type="checkbox" id="ksemua" aria-label="Pilih semua"></th>');
+ t.querySelectorAll('tbody tr').forEach((r,i)=>r.insertAdjacentHTML('afterbegin',`<td><input type="checkbox" class="kc1" data-i="${i}" aria-label="Pilih baris"></td>`));
+ t.insertAdjacentHTML('beforebegin',`<div style="padding:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b id="kn1">0 dipilih</b>${['Peserta','Kelas'].includes(KD.jenis)?'<button class="btn" onclick="editM()">Edit terpilih</button>':''}<button class="btn" style="color:#b91c1c" onclick="hapusM()">Hapus terpilih</button></div>`);
+ const hitung=()=>$('#kn1').textContent=pilihan().length+' dipilih';
+ $('#ksemua').onchange=e=>{t.querySelectorAll('.kc1').forEach(c=>c.checked=e.target.checked);hitung()};t.querySelectorAll('.kc1').forEach(c=>c.onchange=hitung)};
+const pilihan=()=>[...document.querySelectorAll('.kc1:checked')].map(c=>KD.rows[+c.dataset.i].id);
+async function massal(aksi,ids,data){try{const r=await call('dataMassal',{jenis:KD.jenis,aksi:aksi,ids:ids,data:data});await refD();toast(r.ok+' berhasil'+(r.gagal?', '+r.gagal+' gagal: '+r.sebab.join('; '):''),r.gagal>0);muatKD()}catch(e){}}
+async function hapusM(){const ids=pilihan();if(!ids.length)return toast('Centang data dulu.',1);if(await tanya('Hapus permanen '+ids.length+' data?'))massal('hapus',ids)}
+let IDM=[];
+function editM(){IDM=pilihan();if(!IDM.length)return toast('Centang data dulu.',1);
+ const inp=(k,l)=>`<div><label class="lbl">${l}</label><input id="m_${k}" class="fld" placeholder="tidak diubah"></div>`,sel=(k,l,o)=>`<div><label class="lbl">${l}</label><select id="m_${k}" class="fld"><option value="">tidak diubah</option>${o.map(z=>`<option value="${esc(z[0])}">${esc(z[1])}</option>`).join('')}</select></div>`;
+ $('#de').innerHTML=`<section class="card bx"><b>Edit ${IDM.length} data sekaligus</b><div class="help">Hanya kolom yang diisi yang diubah.</div><div class="fg">${KD.jenis=='Peserta'?inp('kontingen','Dojang')+inp('pelatih','Pelatih')+sel('kelasId','Kelas',D.perKelas.map(c=>[c.id,c.nama]))+sel('status','Status',[['TERDAFTAR','Terdaftar'],['LOLOS','Lolos timbang'],['SALAH_KELAS','Salah kelas']]):inp('hari','Hari')+inp('bbMin','BB minimal')+inp('bbMax','BB maksimal')}<button class="btn pr" onclick="simpanM()">Terapkan</button><button class="btn" onclick="$('#de').innerHTML=''">Batal</button></div></section>`;window.scrollTo(0,0)}
+async function simpanM(){const data={};document.querySelectorAll('#de [id^="m_"]').forEach(e=>{if(e.value.trim())data[e.id.slice(2)]=e.value.trim()});
+ if(!Object.keys(data).length)return toast('Isi minimal satu kolom.',1);if(await tanya('Ubah '+IDM.length+' data sekaligus?'))massal('ubah',IDM,data)}
+
+/* ===== Aturan inspeksi ===== */
+async function secPeriksa(){let a;try{a=await call('periksaAmbil')}catch(e){return}if(!$('#sc'))return;
+ $('#sc').innerHTML=`<section class="card sec"><h2 class="h">Aturan inspeksi</h2><label class="lbl" for="pm">Pemeriksaan perlengkapan</label><select id="pm" class="fld"><option value="partai">Inspeksi ulang tiap partai</option><option value="hari" ${a.mode=='hari'?'selected':''}>Inspeksi sekali per hari</option></select><div class="help">Pada kedua pilihan, kehadiran di ruang tunggu dan izin masuk lapangan dicatat ulang tiap partai.</div><button class="btn gr" onclick="simpanPM()">Simpan aturan</button></section>`}
+async function simpanPM(){try{await call('periksaSimpan',{mode:v('pm')});toast('Aturan inspeksi disimpan.')}catch(e){}}
+SEC.push(['periksa','Aturan inspeksi']);
+
+loginView();
+muatPublik();
+</script></body></html>
